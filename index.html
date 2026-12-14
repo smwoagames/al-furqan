@@ -364,7 +364,7 @@ function pics(c,n){const k=c+':'+n;return [].concat(MY[k]||[],IMG[k]||[])}
 function picHTML(a){return a.map(x=>`<div class="myimg"><img src="${esc(x)}" loading="lazy" alt=""></div>`).join('')}
 function scene(v,c){return picHTML(pics(c,v.n))}
 function paintImgs(){if(!cur||!C)return;for(let n=1;n<=C[cur-1].count;n++){const el=document.getElementById(`v${cur}-${n}`);if(!el)continue;el.querySelectorAll(':scope>.myimg').forEach(x=>x.remove());el.insertAdjacentHTML('afterbegin',picHTML(pics(cur,n)))}}
-function repo(){const h=location.hostname.match(/^([\w-]+)\.github\.io$/i);return h?[h[1],location.pathname.split('/')[1]||h[1]+'.github.io']:['smwoagames','quran-wbw']}
+function repo(){const h=location.hostname.match(/^([\w-]+)\.github\.io$/i);return h?[h[1],location.pathname.split('/')[1]||h[1]+'.github.io']:['smwoagames','al-furqan']}
 function loadImgs(){
  const [o,r]=repo();
  return fetch(`https://api.github.com/repos/${o}/${r}/contents/img`,{cache:'no-store'}).then(x=>x.ok?x.json():x.status===404?[]:Promise.reject()).then(a=>{
