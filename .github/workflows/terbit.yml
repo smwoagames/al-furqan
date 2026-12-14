@@ -1,0 +1,20 @@
+# Salin cawangan main ke gh-pages setiap kali ada perubahan (contohnya gambar baru dalam img/),
+# supaya laman GitHub Pages dikemas kini sendiri.
+name: Terbit ke laman
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: terbit
+  cancel-in-progress: false
+jobs:
+  terbit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git push --force origin HEAD:gh-pages
