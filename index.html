@@ -135,21 +135,6 @@ footer a{color:var(--acc)}
 #cine{position:fixed;inset:0;z-index:50;background:#000;color:#fff;overflow:hidden;display:flex;flex-direction:column}
 #cine[hidden]{display:none}
 #cineGo[hidden],.tg[hidden]{display:none!important}
-.myimg{margin:0 0 12px;border-radius:18px;overflow:hidden;position:relative}.myimg img{display:block;width:100%;height:auto;min-height:40px;background:var(--glass2)}
-.pics:empty{display:none}
-.pbtn{height:38px;border:1px solid var(--edge);border-radius:19px;padding:0 14px;font:600 14px Figtree,system-ui,sans-serif;color:var(--ink);background:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 var(--shine),0 2px 8px light-dark(rgba(40,60,110,.08),rgba(0,0,0,.3));cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.addp{display:block;margin:0 0 10px auto}
-.delp{position:absolute;top:8px;right:8px;width:38px;padding:0;font-size:18px;color:#b42318}
-.noG .addp,.noG .delp,.noG #keyB{display:none}
-.myimg.busy{opacity:.55}
-#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;max-width:min(92vw,520px);padding:12px 18px;border-radius:20px;font-size:14px;font-weight:600;text-align:center}
-#toast[hidden]{display:none}
-#tokD{max-width:min(94vw,520px);padding:18px 20px;border-radius:26px;color:var(--ink)}
-#tokD::backdrop{background:rgba(10,15,30,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-#tokD h3{margin:0 0 8px;font-size:18px}#tokD ol{padding-left:20px;margin:8px 0;font-size:14px;line-height:1.5}#tokD a{color:var(--acc)}
-#tokD input{width:100%;box-sizing:border-box;height:44px;border:1px solid var(--edge);border-radius:22px;padding:0 14px;font-size:16px;margin:8px 0;background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.08));color:var(--ink)}
-#tokD .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}#tokD .note{font-size:13px;color:var(--mute);margin:6px 0}
-#tokD .pbtn.pri{background:var(--acc);color:#fff;border-color:transparent}
 .scn.aiv{height:auto;aspect-ratio:16/10;position:relative;background:#000}
 .scn.aiv img{width:100%;height:100%;object-fit:cover;display:block;animation:kbs 22s ease-in-out infinite alternate}
 @keyframes kbs{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-2%)}}
@@ -215,24 +200,10 @@ body.noA .scn.aiv{display:none}
 <label class="tg"><input type="checkbox" id="oC" checked>Tajwid</label>
 <label class="tg"><input type="checkbox" id="oW" checked>Waqaf</label>
 <label class="tg" hidden><input type="checkbox" id="oA" checked>Animasi</label>
-<label class="tg"><input type="checkbox" id="oG">Edit gambar</label>
-<button type="button" class="pbtn" id="keyB" title="Kunci GitHub">🔑</button>
 </div></div>
 <details id="lgd" class="gl"><summary>Petunjuk warna tajwid dan tanda waqaf</summary><div class="lg" id="lg"></div><p class="src">Sumber teks, tajwid dan makna: <a href="https://quran.com">Quran.com</a>. Terjemahan: Abdullah Muhammad Basmeih.</p></details>
 <div class="sh" id="sh"></div>
 <div id="cine" hidden role="dialog" aria-label="Tayangan ayat"><div class="cv-sky" id="cvSky"></div><div class="cv-ai" id="cvAi"></div><div class="cv-fx" id="cvFx"></div><div class="cv-scene" id="cvScene"></div><div class="cv-shade"></div><div class="cv-prog" id="cvProg"></div><div class="cv-top"><b id="cvT"></b><button class="cv-btn" id="cvX" aria-label="Tutup">✕</button></div><div class="cv-cap" id="cvCap"></div><div class="cv-bar"><button class="cv-btn" id="cvPrev" aria-label="Ayat sebelum">‹</button><button class="cv-btn" id="cvPlay" aria-label="Main atau jeda">❚❚</button><button class="cv-btn" id="cvNext" aria-label="Ayat seterusnya">›</button></div></div>
-<dialog id="tokD" class="gl"><h3>Kunci GitHub untuk tambah gambar</h3>
-<p class="note">Perlu dibuat sekali sahaja. Kunci ini disimpan dalam telefon ini sahaja.</p>
-<ol><li>Buka <a id="tokL" target="_blank" rel="noopener">halaman buat kunci GitHub</a> (log masuk jika diminta).</li>
-<li><b>Penting:</b> di <b>Repository access</b>, tukar kepada <b>Only select repositories</b> dan pilih <b id="tokR">repo app ini</b>.</li>
-<li>Di <b>Permissions</b>, pastikan <b>Contents</b> ialah <b>Read and write</b>.</li>
-<li>Tekan <b>Generate token</b>, kemudian salin kunci (bermula dengan github_pat_).</li>
-<li>Tampal di bawah dan tekan Simpan.</li></ol>
-<input id="tokI" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
-<p class="note" id="tokM"></p>
-<div class="row"><button type="button" class="pbtn" id="tokDel">Buang kunci</button><button type="button" class="pbtn" id="tokX">Tutup</button><button type="button" class="pbtn pri" id="tokS">Simpan</button></div></dialog>
-<div id="toast" class="gl" hidden role="status"></div>
-<input type="file" id="picF" accept="image/*" multiple hidden>
 <main id="mn"><div id="st">Memuatkan teks Al-Quran…</div></main>
 <script>
 {
@@ -388,23 +359,7 @@ function compose(v){
 }
 let AI={t:[],d:[],p:{}};
 function aiSrc(c,v){if(!v)return null;const n=v.n;if((AI.p[c]||[]).includes(n))return `ai/${c}/${n}.jpg`;const t=String(v.t).toLowerCase();for(const x of AI.t)if(x[2].test(t))return `ai/${x[1]}.jpg`;return AI.d.length?`ai/${AI.d[(c*7+n)%AI.d.length]}.jpg`:null}
-let MY={};
-let IMG={};try{IMG=JSON.parse(localStorage.getItem('imgs')||'{}')}catch(e){}
-function pics(c,n){const k=c+':'+n;return [].concat(MY[k]||[],IMG[k]||[])}
-function fname(x){const m=/^img\/([^?]+)/.exec(x);return m?decodeURIComponent(m[1]):null}
-function rawURL(f){const [o,r]=repo();return `https://raw.githubusercontent.com/${o}/${r}/main/img/${encodeURIComponent(f)}`}
-function picHTML(a,k){return `<div class="pics" data-k="${k}"><button type="button" class="pbtn addp" data-k="${k}">＋ Tambah gambar</button>${a.map(x=>{const f=fname(x);return `<div class="myimg"><img src="${esc(x)}" loading="lazy" alt=""${f?` data-raw="${esc(rawURL(f))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw){this.src=this.dataset.raw}"`:''}>${f?`<button type="button" class="pbtn delp" data-f="${esc(f)}" data-k="${k}" aria-label="Padam gambar">✕</button>`:''}</div>`}).join('')}</div>`}
-function scene(v,c){return picHTML(pics(c,v.n),c+':'+v.n)}
-function paintImgs(){if(!cur||!C)return;for(let n=1;n<=C[cur-1].count;n++){const el=document.getElementById(`v${cur}-${n}`);if(!el)continue;el.querySelectorAll(':scope>.pics').forEach(x=>x.remove());el.insertAdjacentHTML('afterbegin',picHTML(pics(cur,n),cur+':'+n))}}
-function repo(){const h=location.hostname.match(/^([\w-]+)\.github\.io$/i);return h?[h[1],location.pathname.split('/')[1]||h[1]+'.github.io']:['smwoagames','al-furqan']}
-function loadImgs(){
- const [o,r]=repo();
- return fetch(`https://api.github.com/repos/${o}/${r}/contents/img?ref=main`,{cache:'no-store',headers:tok()?{Authorization:'Bearer '+tok()}:{}}).then(x=>x.ok?x.json():x.status===404?[]:Promise.reject()).then(a=>{
-  const m={};const re=/^(\d{1,3})[-_ .:](\d{1,3})(?:[-_ .]?[\w-]*)?\.(jpe?g|png|webp|gif|avif)$/i;
-  a.sort((p,q)=>p.name.localeCompare(q.name,'en',{numeric:true}));
-  for(const f of a){const k=re.exec(f.name);if(!k||f.type!=='file')continue;const key=(+k[1])+':'+(+k[2]);(m[key]=m[key]||[]).push('img/'+encodeURIComponent(f.name)+'?v='+String(f.sha).slice(0,8))}
-  const was=JSON.stringify(IMG);for(const k in LOCAL)if(LOCAL[k]>Date.now())(m[k.split('|')[0]]=m[k.split('|')[0]]||[]).includes(k.split('|')[1])||(m[k.split('|')[0]].push(k.split('|')[1]));IMG=m;localStorage.setItem('imgs',JSON.stringify(m));if(JSON.stringify(m)!==was)paintImgs()
- }).catch(()=>{})}
+function scene(){return ''}
 function render(c,s,n){
  cur=c;const m=C[c-1];
  $('#su').value=c;$('#go').max=m.count;$('#go').value='';
@@ -419,50 +374,10 @@ function jump(n){if(n)requestAnimationFrame(()=>{const el=document.getElementByI
 function load(c){return cache[c]||(cache[c]=fetch(`s/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[c];throw e}))}
 $('#su').onchange=()=>{location.hash=slug(C[$('#su').value-1])};
 $('#go').onchange=()=>{const n=+$('#go').value;if(cur&&n>=1&&n<=C[cur-1].count)document.getElementById(`v${cur}-${n}`).scrollIntoView({block:'start'})};
-const opts=[['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oG','noG'],['oL','rtlW']];
+const opts=[['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW']];
 let saved={};try{saved=JSON.parse(localStorage.getItem('qwbw')||'{}')}catch(e){}
 for(const [id,cl] of opts){const el=$('#'+id);if(id in saved)el.checked=saved[id];const ap=()=>{if(cl)document.body.classList.toggle(cl,!el.checked)};ap();el.onchange=()=>{ap();saved[id]=el.checked;try{localStorage.setItem('qwbw',JSON.stringify(saved))}catch(e){}}}
-// ---- tambah / padam gambar terus dari app ----
-const LOCAL={};
-function tok(){try{return localStorage.getItem('ghtok')||''}catch(e){return ''}}
-let toastT;function toast(t,ms){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);if(ms!==0)toastT=setTimeout(()=>el.hidden=true,ms||4000)}
-function api(path,o={}){const [ow,r]=repo();return fetch(`https://api.github.com/repos/${ow}/${r}/${path}`,{...o,cache:'no-store',headers:{Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json','Content-Type':'application/json'}})}
-function openTok(){const [o,r]=repo();$('#tokL').href=`https://github.com/settings/personal-access-tokens/new?name=${encodeURIComponent(r+' gambar')}&description=${encodeURIComponent('Tambah gambar dari app '+r)}&target_name=${encodeURIComponent(o)}&expires_in=366&contents=write`;$('#tokR').textContent=r;$('#tokI').value='';$('#tokM').textContent=tok()?'Kunci sudah disimpan. Tampal kunci baru untuk menukarnya.':'';$('#tokDel').hidden=!tok();$('#tokD').showModal()}
-$('#keyB').onclick=openTok;$('#tokX').onclick=()=>$('#tokD').close();
-$('#tokDel').onclick=()=>{localStorage.removeItem('ghtok');$('#tokD').close();toast('Kunci dibuang dari telefon ini.')};
-$('#tokS').onclick=async()=>{const v=$('#tokI').value.trim();if(!v){$('#tokM').textContent='Sila tampal kunci dulu.';return}
- $('#tokM').textContent='Menyemak kunci…';const [o,r]=repo();
- try{const x=await fetch(`https://api.github.com/repos/${o}/${r}`,{headers:{Authorization:'Bearer '+v},cache:'no-store'});
-  if(!x.ok){$('#tokM').textContent=x.status===404?'Kunci ini tiada akses kepada repo app. Pastikan repo dipilih di Repository access.':'Kunci tidak sah. Salin semula dan cuba lagi.';return}
-  const w=await fetch(`https://api.github.com/repos/${o}/${r}/git/blobs`,{method:'POST',headers:{Authorization:'Bearer '+v,'Content-Type':'application/json'},body:'{"content":"","encoding":"utf-8"}',cache:'no-store'});
-  if(!w.ok){$('#tokM').innerHTML=`Kunci ini boleh membaca tetapi <b>tidak boleh menulis</b> ke repo ${esc(r)}. Di GitHub, edit kunci itu: pada <b>Repository access</b> pilih <b>Only select repositories</b> → ${esc(r)}, dan pada <b>Permissions → Contents</b> pilih <b>Read and write</b>. Kemudian tekan Simpan lagi (kunci yang sama boleh digunakan).`;return}
-  localStorage.setItem('ghtok',v);$('#tokD').close();toast('Kunci disimpan. Sekarang tekan “＋ Tambah gambar” pada ayat.',5000)}catch(e){$('#tokM').textContent='Tiada sambungan internet. Cuba lagi.'}};
-let pickK=null;
-$('#mn').addEventListener('click',async e=>{
- const a=e.target.closest('.addp');if(a){if(!tok()){openTok();return}pickK=a.dataset.k;$('#picF').value='';$('#picF').click();return}
- const d=e.target.closest('.delp');if(d){if(!tok()){openTok();return}if(!confirm('Padam gambar ini daripada app?'))return;delPic(d.dataset.f,d.dataset.k,d.closest('.myimg'))}});
-$('#picF').onchange=async()=>{const fs=[...$('#picF').files];if(!fs.length||!pickK)return;const k=pickK;let ok=0;
- for(let i=0;i<fs.length;i++){toast(`Memuat naik gambar ${fs.length>1?(i+1)+'/'+fs.length+' ':''}…`,0);try{await upPic(fs[i],k);ok++}catch(e){toast(e.message||'Gagal memuat naik. Cuba lagi.',6000);return}}
- toast(ok>1?`${ok} gambar disimpan.`:'Gambar disimpan. Peranti lain akan nampak dalam 1–2 minit.',5000)};
-function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1600,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const cv=document.createElement('canvas');cv.width=Math.round(im.naturalWidth*sc);cv.height=Math.round(im.naturalHeight*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?res(b):rej(new Error('Gambar tidak dapat dibaca.')),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Format gambar ini tidak disokong.'))};im.src=u})}
-function b64(blob){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(blob)})}
-async function upPic(file,k){
- const blob=await shrink(file);const [c,n]=k.split(':');
- const ls=await api('contents/img?ref=main');if(ls.status===401)throw new Error('Kunci GitHub tidak sah lagi. Tekan 🔑 untuk masukkan kunci baru.');
- const names=new Set((ls.ok?await ls.json():[]).map(f=>f.name.toLowerCase().replace(/\.[^.]+$/,'')));
- let base=`${c}-${n}`,nm=base;for(let i=0;names.has(nm);i++)nm=base+'abcdefghijklmnopqrstuvwxyz'[i%26]+(i>=26?Math.floor(i/26):'');
- const name=nm+'.jpg';
- const r=await api(`contents/img/${encodeURIComponent(name)}`,{method:'PUT',body:JSON.stringify({message:`Gambar ayat ${c}:${n}`,content:await b64(blob),branch:'main'})});
- if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error(r.status===401?'Kunci GitHub tidak sah atau sudah tamat. Tekan 🔑 untuk masukkan kunci baru.':r.status===403||r.status===404?`Kunci GitHub tiada kebenaran tulis ke repo ${repo()[1]}. Tekan 🔑 untuk langkah membaikinya.`:`Gagal memuat naik (ralat ${r.status}${m?': '+m:''}). Cuba lagi.`)}
- const j=await r.json();const path='img/'+encodeURIComponent(name)+'?v='+String(j.content.sha).slice(0,8);
- const url=URL.createObjectURL(blob);(IMG[k]=IMG[k]||[]).push(path);LOCAL[k+'|'+path]=Date.now()+5*60e3;
- try{localStorage.setItem('imgs',JSON.stringify(IMG))}catch(e){}
- paintImgs();const im=[...document.querySelectorAll(`.pics[data-k="${k}"] img`)].find(x=>x.getAttribute('src')===path);if(im){im.removeAttribute('onerror');im.src=url}}
-async function delPic(f,k,box){if(box)box.classList.add('busy');toast('Memadam…',0);
- try{const g=await api(`contents/img/${encodeURIComponent(f)}?ref=main`);if(g.status===404){}else{if(!g.ok)throw 0;const sha=(await g.json()).sha;
-  const r=await api(`contents/img/${encodeURIComponent(f)}`,{method:'DELETE',body:JSON.stringify({message:`Padam gambar ${f}`,sha,branch:'main'})});if(!r.ok)throw 0}
-  IMG[k]=(IMG[k]||[]).filter(x=>fname(x)!==f);for(const x in LOCAL)if(x.startsWith(k+'|')&&fname(x.split('|')[1])===f)delete LOCAL[x];try{localStorage.setItem('imgs',JSON.stringify(IMG))}catch(e){}paintImgs();toast('Gambar dipadam.')}
- catch(e){if(box)box.classList.remove('busy');toast('Gagal memadam. Semak kunci GitHub (🔑) atau internet.',6000)}}
+try{localStorage.removeItem('ghtok');localStorage.removeItem('imgs')}catch(e){}
 // ---- cinematic player ----
 const FX=[['fall',/bintang\S*\s+(gugur|jatuh|berselerak|bertaburan|berguguran|pudar|malap)/],['sun',/matahari\s+(dilingkari|digulung|hilang|dikumpulkan|gerhana)|gerhana/],['mtfly',/gunung\S*\s*(di ?terbangkan|dihancur|hancur|debu|digerakkan|berjalan|dicabut|bertaburan|seperti bulu)/],['sea',/laut\S*\s+(meluap|pecah|dinyala|dipanaskan|bergelora|bercampur)/],['split',/langit\s+(terbelah|pecah|ditanggalkan|dibelah|digulung|terbuka|merekah)/],['fire',/neraka\s+(dinyala|menjulang)|api\s+yang\s+(menyala|marak)|neraka/],['gold',/syurga\s+(didekatkan|disediakan)|syurga/],['quake',/gempa|bergoncang|digoncang|gegaran/],['doom',/kiamat|hari kiamat|azab|seksa|celaka/]];
 const rnd=(i,m)=>((i*9301+49297)%233280)/233280*m;
@@ -513,9 +428,9 @@ function route(){const h=location.hash.slice(1).toLowerCase();let c=1,n=0,best=0
  const my=++req;$('#mn').innerHTML='<div id="st">Memuatkan surah…</div>';
  load(c).then(s=>{if(my===req)render(c,s,n)}).catch(()=>{if(my===req)$('#mn').innerHTML='<div id="st">Maaf, surah ini tidak dapat dimuatkan. Cuba muat semula halaman.</div>'})}
 addEventListener('hashchange',route);
-Promise.all([fetch('c.json').then(r=>r.json()),fetch('my.json').then(r=>r.json()).catch(()=>null)]).then(([d,a])=>{if(a)MY=a;C=d.c;B=d.bism;PRI=d.pri||[];$('#su').innerHTML=C.map(m=>`<option value="${m.id}">${m.id}. ${esc(m.name)} (${esc(m.tr)})</option>`).join('');route();loadImgs()}).catch(()=>{$('#st').textContent='Maaf, data tidak dapat dimuatkan. Cuba muat semula halaman.'});
+Promise.all([fetch('c.json').then(r=>r.json())]).then(([d])=>{C=d.c;B=d.bism;PRI=d.pri||[];$('#su').innerHTML=C.map(m=>`<option value="${m.id}">${m.id}. ${esc(m.name)} (${esc(m.tr)})</option>`).join('');route()}).catch(()=>{$('#st').textContent='Maaf, data tidak dapat dimuatkan. Cuba muat semula halaman.'});
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&typeof loadImgs==='function')loadImgs()})</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>
