@@ -224,7 +224,8 @@ body.noA .scn.aiv{display:none}
 <dialog id="tokD" class="gl"><h3>Kunci GitHub untuk tambah gambar</h3>
 <p class="note">Perlu dibuat sekali sahaja. Kunci ini disimpan dalam telefon ini sahaja.</p>
 <ol><li>Buka <a id="tokL" target="_blank" rel="noopener">halaman buat kunci GitHub</a> (log masuk jika diminta).</li>
-<li>Di <b>Repository access</b>, pilih <b>Only select repositories</b> dan pilih repo app ini.</li>
+<li><b>Penting:</b> di <b>Repository access</b>, tukar kepada <b>Only select repositories</b> dan pilih <b id="tokR">repo app ini</b>.</li>
+<li>Di <b>Permissions</b>, pastikan <b>Contents</b> ialah <b>Read and write</b>.</li>
 <li>Tekan <b>Generate token</b>, kemudian salin kunci (bermula dengan github_pat_).</li>
 <li>Tampal di bawah dan tekan Simpan.</li></ol>
 <input id="tokI" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
@@ -426,13 +427,15 @@ const LOCAL={};
 function tok(){try{return localStorage.getItem('ghtok')||''}catch(e){return ''}}
 let toastT;function toast(t,ms){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);if(ms!==0)toastT=setTimeout(()=>el.hidden=true,ms||4000)}
 function api(path,o={}){const [ow,r]=repo();return fetch(`https://api.github.com/repos/${ow}/${r}/${path}`,{...o,cache:'no-store',headers:{Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json','Content-Type':'application/json'}})}
-function openTok(){const [o,r]=repo();$('#tokL').href=`https://github.com/settings/personal-access-tokens/new?name=${encodeURIComponent(r+' gambar')}&description=${encodeURIComponent('Tambah gambar dari app '+r)}&target_name=${encodeURIComponent(o)}&expires_in=366&contents=write`;$('#tokI').value='';$('#tokM').textContent=tok()?'Kunci sudah disimpan. Tampal kunci baru untuk menukarnya.':'';$('#tokDel').hidden=!tok();$('#tokD').showModal()}
+function openTok(){const [o,r]=repo();$('#tokL').href=`https://github.com/settings/personal-access-tokens/new?name=${encodeURIComponent(r+' gambar')}&description=${encodeURIComponent('Tambah gambar dari app '+r)}&target_name=${encodeURIComponent(o)}&expires_in=366&contents=write`;$('#tokR').textContent=r;$('#tokI').value='';$('#tokM').textContent=tok()?'Kunci sudah disimpan. Tampal kunci baru untuk menukarnya.':'';$('#tokDel').hidden=!tok();$('#tokD').showModal()}
 $('#keyB').onclick=openTok;$('#tokX').onclick=()=>$('#tokD').close();
 $('#tokDel').onclick=()=>{localStorage.removeItem('ghtok');$('#tokD').close();toast('Kunci dibuang dari telefon ini.')};
 $('#tokS').onclick=async()=>{const v=$('#tokI').value.trim();if(!v){$('#tokM').textContent='Sila tampal kunci dulu.';return}
  $('#tokM').textContent='Menyemak kunci…';const [o,r]=repo();
  try{const x=await fetch(`https://api.github.com/repos/${o}/${r}`,{headers:{Authorization:'Bearer '+v},cache:'no-store'});
   if(!x.ok){$('#tokM').textContent=x.status===404?'Kunci ini tiada akses kepada repo app. Pastikan repo dipilih di Repository access.':'Kunci tidak sah. Salin semula dan cuba lagi.';return}
+  const w=await fetch(`https://api.github.com/repos/${o}/${r}/git/blobs`,{method:'POST',headers:{Authorization:'Bearer '+v,'Content-Type':'application/json'},body:'{"content":"","encoding":"utf-8"}',cache:'no-store'});
+  if(!w.ok){$('#tokM').innerHTML=`Kunci ini boleh membaca tetapi <b>tidak boleh menulis</b> ke repo ${esc(r)}. Di GitHub, edit kunci itu: pada <b>Repository access</b> pilih <b>Only select repositories</b> → ${esc(r)}, dan pada <b>Permissions → Contents</b> pilih <b>Read and write</b>. Kemudian tekan Simpan lagi (kunci yang sama boleh digunakan).`;return}
   localStorage.setItem('ghtok',v);$('#tokD').close();toast('Kunci disimpan. Sekarang tekan “＋ Tambah gambar” pada ayat.',5000)}catch(e){$('#tokM').textContent='Tiada sambungan internet. Cuba lagi.'}};
 let pickK=null;
 $('#mn').addEventListener('click',async e=>{
@@ -450,7 +453,7 @@ async function upPic(file,k){
  let base=`${c}-${n}`,nm=base;for(let i=0;names.has(nm);i++)nm=base+'abcdefghijklmnopqrstuvwxyz'[i%26]+(i>=26?Math.floor(i/26):'');
  const name=nm+'.jpg';
  const r=await api(`contents/img/${encodeURIComponent(name)}`,{method:'PUT',body:JSON.stringify({message:`Gambar ayat ${c}:${n}`,content:await b64(blob),branch:'main'})});
- if(!r.ok)throw new Error(r.status===401||r.status===403||r.status===404?'Kunci GitHub tiada kebenaran tulis. Tekan 🔑 dan buat kunci dengan Contents: Read and write.':'Gagal memuat naik (ralat '+r.status+'). Cuba lagi.');
+ if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error(r.status===401?'Kunci GitHub tidak sah atau sudah tamat. Tekan 🔑 untuk masukkan kunci baru.':r.status===403||r.status===404?`Kunci GitHub tiada kebenaran tulis ke repo ${repo()[1]}. Tekan 🔑 untuk langkah membaikinya.`:`Gagal memuat naik (ralat ${r.status}${m?': '+m:''}). Cuba lagi.`)}
  const j=await r.json();const path='img/'+encodeURIComponent(name)+'?v='+String(j.content.sha).slice(0,8);
  const url=URL.createObjectURL(blob);(IMG[k]=IMG[k]||[]).push(path);LOCAL[k+'|'+path]=Date.now()+5*60e3;
  try{localStorage.setItem('imgs',JSON.stringify(IMG))}catch(e){}
