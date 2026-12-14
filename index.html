@@ -65,6 +65,7 @@ background:linear-gradient(180deg,var(--shine) -80%,var(--glass) 35%,var(--glass
 .v:nth-child(4n){background:linear-gradient(180deg,var(--shine) -80%,light-dark(rgba(224,248,246,.6),rgba(30,60,64,.45)) 35%,var(--glass2))}
 .v.bism{background:light-dark(rgba(255,255,255,.28),rgba(255,255,255,.04));border-style:dashed}
 .ws{display:flex;flex-wrap:wrap;direction:rtl;gap:4px 0}
+body:not(.rtlW) .ws{direction:ltr}body:not(.rtlW) .w{border-inline-start:0;border-inline-end:1px solid light-dark(rgba(40,60,110,.12),rgba(255,255,255,.1))}
 .w{direction:ltr;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 10px 6px;border-inline-start:1px solid light-dark(rgba(40,60,110,.12),rgba(255,255,255,.1));max-width:180px}
 .w:first-child{border-inline-start:0}
 .wq{direction:ltr;align-self:flex-start;margin:6px 2px 0;padding:4px 9px;border-radius:12px;font:700 12px/1.2 Figtree,system-ui,sans-serif;color:#fff;max-width:76px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 10px rgba(0,0,0,.15)}
@@ -207,6 +208,7 @@ body.noA .scn.aiv{display:none}
 <select id="su" aria-label="Pilih surah"></select>
 <button id="cineGo" type="button" hidden>▶ Tayang</button>
 <input id="go" type="number" min="1" inputmode="numeric" placeholder="Ayat" aria-label="Pergi ke ayat">
+<label class="tg"><input type="checkbox" id="oL" checked>Kiri → kanan</label>
 <label class="tg"><input type="checkbox" id="oR" checked>Rumi</label>
 <label class="tg"><input type="checkbox" id="oM" checked>Makna</label>
 <label class="tg"><input type="checkbox" id="oT" checked>Terjemahan</label>
@@ -416,7 +418,7 @@ function jump(n){if(n)requestAnimationFrame(()=>{const el=document.getElementByI
 function load(c){return cache[c]||(cache[c]=fetch(`s/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[c];throw e}))}
 $('#su').onchange=()=>{location.hash=slug(C[$('#su').value-1])};
 $('#go').onchange=()=>{const n=+$('#go').value;if(cur&&n>=1&&n<=C[cur-1].count)document.getElementById(`v${cur}-${n}`).scrollIntoView({block:'start'})};
-const opts=[['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oG','noG']];
+const opts=[['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oG','noG'],['oL','rtlW']];
 let saved={};try{saved=JSON.parse(localStorage.getItem('qwbw')||'{}')}catch(e){}
 for(const [id,cl] of opts){const el=$('#'+id);if(id in saved)el.checked=saved[id];const ap=()=>{if(cl)document.body.classList.toggle(cl,!el.checked)};ap();el.onchange=()=>{ap();saved[id]=el.checked;try{localStorage.setItem('qwbw',JSON.stringify(saved))}catch(e){}}}
 // ---- tambah / padam gambar terus dari app ----
