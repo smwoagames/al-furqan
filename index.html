@@ -105,7 +105,11 @@ body:not(.noW) .wk-sakt{background:rgba(139,92,246,.22);box-shadow:inset 0 0 0 2
 .w .r{display:flex;align-items:flex-start;justify-content:center;flex-wrap:nowrap}.sy{display:inline-flex;flex-direction:column;align-items:center}
 .ir{font:800 13px/1 Figtree,system-ui,sans-serif;margin-top:3px;padding:2px 6px;border-radius:9px;border:1px solid var(--edge);background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.07))}
 .ir.up{color:light-dark(#c2410c,#ffab70)}.ir.flat{color:var(--mute)}.ir.down{color:light-dark(#4b4fd8,#a9b4ff)}body.noI .ir{display:none}
-.w .r i{font-style:normal;color:var(--mute);font-weight:400;padding:0 1px}.w .r small{font-size:12px;color:var(--mute);font-weight:400}
+.w .r i{font-style:normal;color:var(--mute);font-weight:400;padding:0 1px}.w .r small{display:none}
+body.noS .w .r i{display:none}body.noS .w .r i.h{display:inline;visibility:hidden}
+.w .a{padding-bottom:.22em}
+.fr{margin:10px 4px 0;padding:10px 14px;border-radius:18px;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.05));border:1px solid var(--edge);font-size:17px;font-weight:700;line-height:1.6;color:var(--ink);text-align:start}
+body.noF .fr{display:none}
 .w .m{font-size:14.5px;line-height:1.25;color:var(--acc);font-weight:600;margin-top:3px}
 .num{align-self:center;display:grid;place-items:center;width:42px;height:42px;margin:0 6px;border-radius:50%;flex:none;font-weight:800;font-size:14px;color:#fff;
 background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.55),transparent 40%),linear-gradient(160deg,#6c7bff,#4b4fd8);box-shadow:0 4px 12px rgba(75,79,216,.35),inset 0 0 0 3px rgba(255,255,255,.35)}
@@ -195,6 +199,8 @@ body.noA .scn.aiv{display:none}
 <input id="go" type="number" min="1" inputmode="numeric" placeholder="Ayat" aria-label="Pergi ke ayat">
 <label class="tg"><input type="checkbox" id="oL" checked>Kiri → kanan</label>
 <label class="tg"><input type="checkbox" id="oR" checked>Rumi</label>
+<label class="tg"><input type="checkbox" id="oF" checked>Rumi penuh</label>
+<label class="tg"><input type="checkbox" id="oS">Suku kata</label>
 <label class="tg"><input type="checkbox" id="oM" checked>Makna</label>
 <label class="tg"><input type="checkbox" id="oT" checked>Terjemahan</label>
 <label class="tg"><input type="checkbox" id="oC" checked>Tajwid</label>
@@ -225,7 +231,9 @@ let C=null,B=null,PRI=[],cur=0,req=0;const cache={};
 const slug=x=>x.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const PS=/[ۖ-ۜ]/,MK={'<':['up','naik'],'~':['flat','datar'],'>':['down','turun']};
 function irama(text,cls,end){const madd=/[āīū]/.test(text)||/^madda/.test(cls);if(end==='v')return madd?'<':'>';if(end==='q')return madd?'<':'~';return madd?'<':'~'}
-function syl(w,end){if(!w[3])return esc(w[1]);const cs=w[4]||'',parts=w[3].split('|');return parts.map((x,i)=>{const k=cs.charCodeAt(i)-97,p=k>=0&&k<PRI.length?PRI[k]:'',c=p?'t-'+p:'';const m=x.match(/^(.*?)(\(.*\))?$/);const ir=irama(m[1],p,i===parts.length-1?end:'');return `<span class="sy"><span class="${c}">${esc(m[1])}${m[2]?`<small>${esc(m[2])}</small>`:''}</span><b class="ir ${MK[ir][0]}" title="Nada ${MK[ir][1]}">${esc(ir)}</b></span>`}).join('<i>-</i>')}
+function syl(w,end){if(!w[3])return esc(w[1]);const cs=w[4]||'',parts=w[3].split('|');return parts.map((x,i)=>{const k=cs.charCodeAt(i)-97,p=k>=0&&k<PRI.length?PRI[k]:'',c=p?'t-'+p:'';const m=x.match(/^(.*?)(\(.*\))?$/);const ir=irama(m[1],p,i===parts.length-1?end:'');return `<span class="sy"><span class="${c}">${esc(m[1])}${m[2]?`<small>${esc(m[2])}</small>`:''}</span><b class="ir ${MK[ir][0]}" title="Nada ${MK[ir][1]}">${esc(ir)}</b></span>`}).map((h,i,a)=>i?(HJ.test(w[1])&&parts[i-1]!=='a'?'<i class="h">-</i>':'<i>-</i>')+h:h).join('')}
+const HJ=/^(alif|lam|meem|sad|ra|kaf|ha|ya|ain|tta|seen|hha|qaf|noon)(-(alif|lam|meem|sad|ra|kaf|ha|ya|ain|tta|seen|hha|qaf|noon))*$/;
+function fullRumi(v){return v.w.map(w=>{if(!w[3])return esc(w[1]);const cs=w[4]||'',hj=HJ.test(w[1]);return w[3].split('|').map((x,i,a)=>(hj&&i&&a[i-1]!=='a'?' ':'')+(()=>{const k=cs.charCodeAt(i)-97,p=k>=0&&k<PRI.length?PRI[k]:'';const t=x.replace(/\(.*\)$/,'');return p?`<span class="t-${p}">${esc(t)}</span>`:esc(t)})()).join('')}).join(' ')}
 function wordsHTML(v){const n=v.w.length;return v.w.map((w,i)=>`<div class="w${wqk(w[0])}"><span class="a" lang="ar">${taj(w[0])}</span><span class="r${wqc(w[0])}">${syl(w,i===n-1?'v':PS.test(w[0])?'q':'')}${wqr(w[0])}</span><span class="m">${esc(w[2])}</span></div>${wq(w[0])}`).join('')}
 const TH=[['rain',/hujan|menurunkan air|air dari langit/],['star',/bintang|malam|bulan\b/],['light',/cahaya|matahari|siang|terang/],['sea',/laut|sungai|kapal|ombak|bahtera/],['garden',/syurga|taman|kebun|tumbuh|tanaman|buah|pohon|biji/],['wind',/angin|ribut/],['fire',/neraka|\bapi\b/],['mount',/gunung|bumi/],['sky',/langit|awan/]];
 const SV=(bg,body)=>`<svg class="scn" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="${bg}"/>${body}</svg>`;
@@ -366,7 +374,7 @@ function render(c,s,n){
  $('#sh').innerHTML=`<div class="ar" lang="ar">سورة ${esc(m.ar)}</div><div class="meta">Surah ${esc(m.name)} · ${esc(m.tr)} · ${m.count} ayat · ${m.place==='makkah'?'Makkiyah':'Madaniyyah'}</div>`;
  let h='';
  if(m.bism)h+=`<section class="v bism"><div class="ws">${wordsHTML({n:1,w:B})}</div></section>`;
- h+=s.v.map(v=>`<section class="v" id="v${c}-${v.n}">${scene(v,c)}<div class="ws">${wordsHTML(v)}<span class="num" aria-label="Ayat ${v.n}">${v.n}</span></div><div class="vf"><p>${esc(v.t)} <span class="k">(${c}:${v.n})</span></p></div></section>`).join('');
+ h+=s.v.map(v=>`<section class="v" id="v${c}-${v.n}">${scene(v,c)}<div class="ws">${wordsHTML(v)}<span class="num" aria-label="Ayat ${v.n}">${v.n}</span></div><div class="fr">${fullRumi(v)}</div><div class="vf"><p>${esc(v.t)} <span class="k">(${c}:${v.n})</span></p></div></section>`).join('');
  $('#mn').innerHTML=h;
  jump(n);
 }
@@ -374,7 +382,7 @@ function jump(n){if(n)requestAnimationFrame(()=>{const el=document.getElementByI
 function load(c){return cache[c]||(cache[c]=fetch(`s/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[c];throw e}))}
 $('#su').onchange=()=>{location.hash=slug(C[$('#su').value-1])};
 $('#go').onchange=()=>{const n=+$('#go').value;if(cur&&n>=1&&n<=C[cur-1].count)document.getElementById(`v${cur}-${n}`).scrollIntoView({block:'start'})};
-const opts=[['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW']];
+const opts=[['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW'],['oF','noF'],['oS','noS']];
 let saved={};try{saved=JSON.parse(localStorage.getItem('qwbw')||'{}')}catch(e){}
 for(const [id,cl] of opts){const el=$('#'+id);if(id in saved)el.checked=saved[id];const ap=()=>{if(cl)document.body.classList.toggle(cl,!el.checked)};ap();el.onchange=()=>{ap();saved[id]=el.checked;try{localStorage.setItem('qwbw',JSON.stringify(saved))}catch(e){}}}
 try{localStorage.removeItem('ghtok');localStorage.removeItem('imgs')}catch(e){}
