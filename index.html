@@ -194,11 +194,23 @@ body.noA .scn.aiv{display:none}
 @keyframes shake{0%{translate:0 0}25%{translate:3px -2px}50%{translate:-3px 2px}75%{translate:2px 3px}100%{translate:0 0}}
 .twk{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){#cine *{animation:none!important}}
+.pb{height:44px;padding:0 14px;border:1px solid var(--edge);border-radius:22px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 var(--shine),0 2px 8px light-dark(rgba(40,60,110,.08),rgba(0,0,0,.3));font-size:14px;font-weight:700;cursor:pointer}
+#bmp{max-width:1100px;margin:10px auto 0;padding:14px 16px;border-radius:22px}
+#bmp h3{margin:0 0 8px;font-size:15px}#bmp ul{list-style:none;margin:0;padding:0}#bmp li{display:flex;gap:8px;align-items:center;margin:6px 0}
+#bmp li a{flex:1;color:inherit;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:14px;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.07))}
+#bmp li small{font-weight:400;opacity:.7}#bmp .x{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:none;cursor:pointer}
+#bmp .em{opacity:.7;font-size:14px;margin:4px 0 10px}
+.resume{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0;padding:12px 14px;border-radius:22px;font-weight:600}
+.resume a{padding:9px 16px;border-radius:18px;background:linear-gradient(160deg,#6c7bff,#4b4fd8);color:#fff;text-decoration:none;font-weight:700}
+.bmk{float:right;margin-left:8px;border:1px solid var(--edge);border-radius:16px;padding:4px 10px;font-size:13px;font-weight:700;background:none;cursor:pointer;opacity:.75}
+.bmk.on{opacity:1;background:linear-gradient(160deg,#fbbf24,#f59e0b);color:#3b2300;border-color:transparent}
+@media(max-width:600px){#bmp{margin-inline:8px}}
 </style>
 </head>
 <body class="noI">
 <div class="bar gl"><div class="wrap">
 <select id="su" aria-label="Pilih surah"></select>
+<button id="bmGo" class="pb" type="button" aria-expanded="false">🔖 Penanda</button>
 <button id="cineGo" type="button" hidden>▶ Tayang</button>
 <input id="go" type="number" min="1" inputmode="numeric" placeholder="Ayat" aria-label="Pergi ke ayat">
 <label class="tg"><input type="checkbox" id="oL" checked>Kiri → kanan</label>
@@ -212,6 +224,7 @@ body.noA .scn.aiv{display:none}
 <label class="tg"><input type="checkbox" id="oW" checked>Waqaf</label>
 <label class="tg" hidden><input type="checkbox" id="oA" checked>Animasi</label>
 </div></div>
+<div id="bmp" class="gl" hidden></div>
 <details id="lgd" class="gl"><summary>Petunjuk warna tajwid dan tanda waqaf</summary><div class="lg" id="lg"></div><p class="src">Sumber teks, tajwid dan makna: <a href="https://quran.com">Quran.com</a>. Terjemahan: Abdullah Muhammad Basmeih.</p></details>
 <div class="sh" id="sh"></div>
 <div id="cine" hidden role="dialog" aria-label="Tayangan ayat"><div class="cv-sky" id="cvSky"></div><div class="cv-ai" id="cvAi"></div><div class="cv-fx" id="cvFx"></div><div class="cv-scene" id="cvScene"></div><div class="cv-shade"></div><div class="cv-prog" id="cvProg"></div><div class="cv-top"><b id="cvT"></b><button class="cv-btn" id="cvX" aria-label="Tutup">✕</button></div><div class="cv-cap" id="cvCap"></div><div class="cv-bar"><button class="cv-btn" id="cvPrev" aria-label="Ayat sebelum">‹</button><button class="cv-btn" id="cvPlay" aria-label="Main atau jeda">❚❚</button><button class="cv-btn" id="cvNext" aria-label="Ayat seterusnya">›</button></div></div>
@@ -373,20 +386,22 @@ function compose(v){
 let AI={t:[],d:[],p:{}};
 function aiSrc(c,v){if(!v)return null;const n=v.n;if((AI.p[c]||[]).includes(n))return `ai/${c}/${n}.jpg`;const t=String(v.t).toLowerCase();for(const x of AI.t)if(x[2].test(t))return `ai/${x[1]}.jpg`;return AI.d.length?`ai/${AI.d[(c*7+n)%AI.d.length]}.jpg`:null}
 function scene(){return ''}
+let first=true;
 function render(c,s,n){
  cur=c;const m=C[c-1];
  $('#su').value=c;$('#go').max=m.count;$('#go').value='';
  $('#sh').innerHTML=`<div class="ar" lang="ar">سورة ${esc(m.ar)}</div><div class="meta">Surah ${esc(m.name)} · ${esc(m.tr)} · ${m.count} ayat · ${m.place==='makkah'?'Makkiyah':'Madaniyyah'}</div>${s.ik?'<p class="iknote">Iktibar ialah renungan ringkas untuk amalan harian, bukan tafsir penuh atau fatwa. Untuk huraian, rujuk kitab tafsir muktabar dan guru.</p>':''}`;
  let h='';
  if(m.bism)h+=`<section class="v bism"><div class="ws">${wordsHTML({n:1,w:B})}</div></section>`;
- h+=s.v.map(v=>`<section class="v" id="v${c}-${v.n}">${scene(v,c)}<div class="ws">${wordsHTML(v)}<span class="num" aria-label="Ayat ${v.n}">${v.n}</span></div><div class="fr">${fullRumi(v)}</div><div class="vf"><p>${esc(v.t)} <span class="k">(${c}:${v.n})</span></p></div>${s.ik&&s.ik[v.n]?`<div class="ik"><b>Iktibar untuk diri</b><p>${esc(s.ik[v.n])}</p></div>`:''}</section>`).join('');
- $('#mn').innerHTML=h;
+ h+=s.v.map(v=>`<section class="v" id="v${c}-${v.n}">${scene(v,c)}<div class="ws">${wordsHTML(v)}<span class="num" aria-label="Ayat ${v.n}">${v.n}</span></div><div class="fr">${fullRumi(v)}</div><div class="vf"><p>${esc(v.t)} <span class="k">(${c}:${v.n})</span><button class="bmk${isBm(c,v.n)?' on':''}" type="button" data-n="${v.n}" aria-label="Tanda ayat ${v.n}">🔖 ${isBm(c,v.n)?'Ditanda':'Tanda'}</button></p></div>${s.ik&&s.ik[v.n]?`<div class="ik"><b>Iktibar untuk diri</b><p>${esc(s.ik[v.n])}</p></div>`:''}</section>`).join('');
+ $('#mn').innerHTML=(first?resumeCard():'')+h;first=false;
  jump(n);
 }
-function jump(n){if(n)requestAnimationFrame(()=>{const el=document.getElementById(`v${cur}-${n}`);if(el)el.scrollIntoView({block:'start'})});else scrollTo(0,0)}
+function goV(el){if(!el)return;let k=0,lt=null;const st=()=>{const off=(document.querySelector('.bar').getBoundingClientRect().bottom||0)+8;scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:'instant'});const t=Math.round(el.getBoundingClientRect().top);if(t!==lt&&++k<25){lt=t;setTimeout(st,80)}};st()}
+function jump(n){if(n)requestAnimationFrame(()=>goV(document.getElementById(`v${cur}-${n}`)));else scrollTo(0,0)}
 function load(c){return cache[c]||(cache[c]=Promise.all([fetch(`s/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(`r/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,k])=>{d.ik=k;return d}).catch(e=>{delete cache[c];throw e}))}
 $('#su').onchange=()=>{location.hash=slug(C[$('#su').value-1])};
-$('#go').onchange=()=>{const n=+$('#go').value;if(cur&&n>=1&&n<=C[cur-1].count)document.getElementById(`v${cur}-${n}`).scrollIntoView({block:'start'})};
+$('#go').onchange=()=>{const n=+$('#go').value;if(cur&&n>=1&&n<=C[cur-1].count)goV(document.getElementById(`v${cur}-${n}`))};
 const opts=[['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW'],['oF','noF'],['oS','noS'],['oK','noK']];
 let saved={};try{saved=JSON.parse(localStorage.getItem('qwbw')||'{}')}catch(e){}
 for(const [id,cl] of opts){const el=$('#'+id);if(id in saved)el.checked=saved[id];const ap=()=>{if(cl)document.body.classList.toggle(cl,!el.checked)};ap();el.onchange=()=>{ap();saved[id]=el.checked;try{localStorage.setItem('qwbw',JSON.stringify(saved))}catch(e){}}}
@@ -435,6 +450,27 @@ $('#cineGo').onclick=cineOpen;$('#cvX').onclick=cineClose;
 $('#cvPrev').onclick=()=>{if(CI.i>0){CI.i--;cineShow()}};$('#cvNext').onclick=()=>{if(CI.i<CI.s.v.length-1){CI.i++;cineShow()}};
 $('#cvPlay').onclick=()=>{if(CI.play){CI.pp=Math.min(1,(performance.now()-CI.t0)/CI.dur);CI.play=false;$('#cvPlay').textContent='▶'}else{CI.play=true;CI.t0=performance.now()-(CI.pp||0)*CI.dur;$('#cvPlay').textContent='❚❚';if((CI.pp||0)>=1&&CI.i<CI.s.v.length-1){CI.i++;cineShow();return}cineTick()}};
 addEventListener('keydown',e=>{if($('#cine').hidden)return;if(e.key==='Escape')cineClose();if(e.key==='ArrowRight')$('#cvNext').click();if(e.key==='ArrowLeft')$('#cvPrev').click();if(e.key===' '){e.preventDefault();$('#cvPlay').click()}});
+
+// Penanda buku: kedudukan terakhir (automatik) dan penanda sendiri
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let BM=LS('qbm',[]),LAST=LS('qlast',null);
+function isBm(c,n){return BM.some(b=>b.c===c&&b.n===n)}
+function vlink(c,n){return '#'+slug(C[c-1])+(n>1?'-'+n:'')}
+function vname(c,n){return `Surah ${esc(C[c-1].name)}, ayat ${n}`}
+function bmPanel(){const p=$('#bmp');
+ let o='<h3>Bacaan terakhir</h3>'+(LAST&&C[LAST.c-1]?`<ul><li><a href="${vlink(LAST.c,LAST.n)}">▶ Sambung: ${vname(LAST.c,LAST.n)}</a></li></ul>`:'<p class="em">Belum ada. Kedudukan bacaan disimpan sendiri bila anda menatal.</p>');
+ o+='<h3>Penanda saya</h3>'+(BM.length?'<ul>'+BM.map((b,i)=>`<li><a href="${vlink(b.c,b.n)}">🔖 ${vname(b.c,b.n)} <small>· ${new Date(b.t).toLocaleDateString('ms-MY')}</small></a><button class="x" type="button" data-i="${i}" aria-label="Buang penanda">✕</button></li>`).join('')+'</ul>':'<p class="em">Tekan butang 🔖 Tanda pada mana-mana ayat untuk menyimpannya di sini.</p>');
+ p.innerHTML=o}
+$('#bmGo').onclick=()=>{const p=$('#bmp');p.hidden=!p.hidden;$('#bmGo').setAttribute('aria-expanded',!p.hidden);if(!p.hidden)bmPanel()};
+$('#bmp').onclick=e=>{const x=e.target.closest('.x');if(x){const b=BM.splice(+x.dataset.i,1)[0];SS('qbm',BM);bmPanel();if(b&&b.c===cur)bmBtn(b.n);return}
+ if(e.target.closest('a')){$('#bmp').hidden=true;$('#bmGo').setAttribute('aria-expanded','false')}};
+function bmBtn(n){const b=document.querySelector(`#v${cur}-${n} .bmk`);if(b){const on=isBm(cur,n);b.classList.toggle('on',on);b.textContent='🔖 '+(on?'Ditanda':'Tanda')}}
+$('#mn').addEventListener('click',e=>{const b=e.target.closest('.bmk');if(!b)return;const n=+b.dataset.n;
+ if(isBm(cur,n))BM=BM.filter(x=>!(x.c===cur&&x.n===n));else BM.unshift({c:cur,n,t:Date.now()});SS('qbm',BM);bmBtn(n);if(!$('#bmp').hidden)bmPanel()});
+let svT=0,usr=false;for(const ev of ['touchstart','wheel','keydown','mousedown'])addEventListener(ev,()=>{usr=true},{passive:true});
+addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(()=>{if(!cur||!usr)return;const top=($('.bar').getBoundingClientRect().bottom||0)+10;
+ for(const el of document.querySelectorAll('#mn section.v[id]')){if(el.getBoundingClientRect().bottom>top){const n=+el.id.split('-')[1];LAST={c:cur,n,t:Date.now()};SS('qlast',LAST);break}}},400)},{passive:true});
+function resumeCard(){if(location.hash||!LAST||!C[LAST.c-1]||(LAST.c===1&&LAST.n<=1))return '';return `<div class="resume gl"><span>Terakhir dibaca: ${vname(LAST.c,LAST.n)}</span><a href="${vlink(LAST.c,LAST.n)}">▶ Sambung bacaan</a></div>`}
 function route(){const h=location.hash.slice(1).toLowerCase();let c=1,n=0,best=0;
  for(const m of C){const k=slug(m);if((h===k||h.startsWith(k+'-'))&&k.length>best){best=k.length;c=m.id;n=+h.slice(k.length+1)||0}}
  if(c===cur&&$('#mn .v')){jump(n);return}
