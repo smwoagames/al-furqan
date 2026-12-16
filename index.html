@@ -211,6 +211,10 @@ body.noC .fr rt{display:none}
 .fr rt{padding:1px 5px;margin-top:1px;border-radius:6px;background:var(--c);color:#fff;font:700 10px/1.3 Figtree,system-ui,sans-serif;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .fr .wqf{display:inline-block;vertical-align:middle;margin:0 2px;padding:3px 8px;max-width:none;font-size:11px}
 .wq-end{background:linear-gradient(160deg,#94a3b8,#475569)}
+.tn{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:2px 0 4px;direction:ltr}
+.tn span{padding:1px 6px;border-radius:7px;background:var(--c);color:#fff;font:700 10.5px/1.35 Figtree,system-ui,sans-serif;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+body.noC .tn{display:none}
+.vend{align-self:center;max-width:none;white-space:nowrap}
 </style>
 </head>
 <body class="noI">
@@ -260,7 +264,8 @@ const HJ=/^(alif|lam|meem|sad|ra|kaf|ha|ya|ain|tta|seen|hha|qaf|noon)(-(alif|lam
 const TL={madda_normal:['--t-mad','panjang 2'],madda_permissible:['--t-madp','panjang 2/4/6'],madda_obligatory_monfasel:['--t-madw','panjang 4-5'],madda_obligatory_mottasel:['--t-madw','panjang 4-5'],madda_necessary:['--t-madn','panjang 6'],ghunnah:['--t-ghn','dengung'],ikhafa:['--t-ikh','samar + dengung'],ikhafa_shafawi:['--t-ikhs','samar + dengung'],idgham_ghunnah:['--t-idg','masuk + dengung'],idgham_wo_ghunnah:['--t-idgw','masuk'],idgham_shafawi:['--t-idgs','masuk'],iqlab:['--t-iql','jadi m + dengung'],qalaqah:['--t-qal','lantun']};
 function fullRumi(v){const n=v.w.length;let pv='';return v.w.map((w,wi)=>{const q=wqf(w[0]);let s;if(!w[3])s=esc(w[1]);else{const cs=w[4]||'',hj=HJ.test(w[1]);s=w[3].split('|').map((x,i,a)=>(hj&&i&&a[i-1]!=='a'?' ':'')+(()=>{const k=cs.charCodeAt(i)-97,p=k>=0&&k<PRI.length?PRI[k]:'';const t=x.replace(/\(.*\)$/,'');if(!p){pv='';return esc(t)}const L=TL[p],same=pv===p;pv=p;return L?(same?`<span class="t-${p}">${esc(t)}</span>`:`<ruby class="tl t-${p}" style="--c:var(${L[0]})">${esc(t)}<rt>${L[1]}</rt></ruby>`):`<span class="t-${p}">${esc(t)}</span>`})()).join('')}
  return `<span class="fw">${s}</span>`+(q?` <span class="wq wqf wq-${q[1]}" title="${q[3]}">${q[2]}</span>`:'')+(wi===n-1?' <span class="wq wqf wq-end" title="Hujung ayat: berhenti dan ambil nafas">berhenti (hujung ayat)</span>':'')}).join(' ')}
-function wordsHTML(v){const n=v.w.length;return v.w.map((w,i)=>`<div class="w${wqk(w[0])}"><span class="a" lang="ar">${taj(w[0])}</span><span class="r${wqc(w[0])}">${syl(w,i===n-1?'v':PS.test(w[0])?'q':'')}${wqr(w[0])}</span><span class="m">${esc(w[2])}</span></div>${wq(w[0])}`).join('')}
+function tnote(w){const cs=w[4]||'',seen=new Set;let o='';for(const ch of cs){const k=ch.charCodeAt(0)-97,p=k>=0&&k<PRI.length?PRI[k]:'',L=TL[p];if(!L||seen.has(L[1]))continue;seen.add(L[1]);o+=`<span style="--c:var(${L[0]})">${L[1]}</span>`}return o?`<span class="tn">${o}</span>`:''}
+function wordsHTML(v){const n=v.w.length;return v.w.map((w,i)=>`<div class="w${wqk(w[0])}"><span class="a" lang="ar">${taj(w[0])}</span>${tnote(w)}<span class="r${wqc(w[0])}">${syl(w,i===n-1?'v':PS.test(w[0])?'q':'')}${wqr(w[0])}</span><span class="m">${esc(w[2])}</span></div>${wq(w[0])}`).join('')}
 const TH=[['rain',/hujan|menurunkan air|air dari langit/],['star',/bintang|malam|bulan\b/],['light',/cahaya|matahari|siang|terang/],['sea',/laut|sungai|kapal|ombak|bahtera/],['garden',/syurga|taman|kebun|tumbuh|tanaman|buah|pohon|biji/],['wind',/angin|ribut/],['fire',/neraka|\bapi\b/],['mount',/gunung|bumi/],['sky',/langit|awan/]];
 const SV=(bg,body)=>`<svg class="scn" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="${bg}"/>${body}</svg>`;
 const CL=(x,y,s,c='#fff',a='a-drift')=>`<g class="${a}"><g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="14"/><circle cx="16" cy="-8" r="18"/><circle cx="36" cy="0" r="14"/><rect x="0" y="0" width="36" height="14" rx="7"/></g></g>`;
@@ -401,7 +406,7 @@ function render(c,s,n){
  $('#sh').innerHTML=`<div class="ar" lang="ar">سورة ${esc(m.ar)}</div><div class="meta">Surah ${esc(m.name)} · ${esc(m.tr)} · ${m.count} ayat · ${m.place==='makkah'?'Makkiyah':'Madaniyyah'}</div>${s.ik?'<p class="iknote">Iktibar ialah renungan ringkas untuk amalan harian, bukan tafsir penuh atau fatwa. Untuk huraian, rujuk kitab tafsir muktabar dan guru.</p>':''}`;
  let h='';
  if(m.bism)h+=`<section class="v bism"><div class="ws">${wordsHTML({n:1,w:B})}</div></section>`;
- h+=s.v.map(v=>`<section class="v" id="v${c}-${v.n}">${scene(v,c)}<div class="ws">${wordsHTML(v)}<span class="num" aria-label="Ayat ${v.n}">${v.n}</span></div><div class="fr">${fullRumi(v)}</div><div class="vf"><p>${esc(v.t)} <span class="k">(${c}:${v.n})</span><button class="bmk${isBm(c,v.n)?' on':''}" type="button" data-n="${v.n}" aria-label="Tanda ayat ${v.n}">🔖 ${isBm(c,v.n)?'Ditanda':'Tanda'}</button></p></div>${s.ik&&s.ik[v.n]?`<div class="ik"><b>Iktibar untuk diri</b><p>${esc(s.ik[v.n])}</p></div>`:''}</section>`).join('');
+ h+=s.v.map(v=>`<section class="v" id="v${c}-${v.n}">${scene(v,c)}<div class="ws">${wordsHTML(v)}<span class="num" aria-label="Ayat ${v.n}">${v.n}</span><span class="wq wq-end vend" title="Hujung ayat: berhenti dan ambil nafas">berhenti (hujung ayat)</span></div><div class="fr">${fullRumi(v)}</div><div class="vf"><p>${esc(v.t)} <span class="k">(${c}:${v.n})</span><button class="bmk${isBm(c,v.n)?' on':''}" type="button" data-n="${v.n}" aria-label="Tanda ayat ${v.n}">🔖 ${isBm(c,v.n)?'Ditanda':'Tanda'}</button></p></div>${s.ik&&s.ik[v.n]?`<div class="ik"><b>Iktibar untuk diri</b><p>${esc(s.ik[v.n])}</p></div>`:''}</section>`).join('');
  $('#mn').innerHTML=(first?resumeCard():'')+h;first=false;
  jump(n);
 }
