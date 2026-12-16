@@ -216,6 +216,12 @@ body.noC .frn .nw>span:not(.wq){display:none}body.noC.noW .frn{display:none}
 .tn span{padding:1px 6px;border-radius:7px;background:var(--c);color:#fff;font:700 10.5px/1.35 Figtree,system-ui,sans-serif;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 body.noC .tn{display:none}
 .vend{align-self:center;max-width:none;white-space:nowrap}
+.td,.ks{margin:10px 4px 0;padding:10px 14px 12px;border-radius:18px}
+.td{background:light-dark(rgba(200,225,255,.5),rgba(110,160,255,.1));border:1px solid light-dark(rgba(90,140,230,.35),rgba(120,170,255,.25))}
+.ks{background:light-dark(rgba(225,210,255,.5),rgba(170,130,255,.1));border:1px solid light-dark(rgba(140,100,230,.35),rgba(180,140,255,.25))}
+.td b,.ks b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}.td b{color:light-dark(#1d4ed8,#9cc2ff)}.ks b{color:light-dark(#6d28d9,#cdb4ff)}
+.td p,.ks p{margin:0;font-size:15.5px;line-height:1.5}
+body.noD .td,body.noQ .ks{display:none}
 </style>
 </head>
 <body class="noI">
@@ -231,6 +237,8 @@ body.noC .tn{display:none}
 <label class="tg"><input type="checkbox" id="oM" checked>Makna</label>
 <label class="tg"><input type="checkbox" id="oT" checked>Terjemahan</label>
 <label class="tg"><input type="checkbox" id="oK" checked>Iktibar</label>
+<label class="tg"><input type="checkbox" id="oD" checked>Tadabbur</label>
+<label class="tg"><input type="checkbox" id="oQ" checked>Kisah</label>
 <label class="tg"><input type="checkbox" id="oC" checked>Tajwid</label>
 <label class="tg"><input type="checkbox" id="oW" checked>Waqaf</label>
 <label class="tg" hidden><input type="checkbox" id="oA" checked>Animasi</label>
@@ -406,19 +414,19 @@ let first=true;
 function render(c,s,n){
  cur=c;const m=C[c-1];
  $('#su').value=c;$('#go').max=m.count;$('#go').value='';
- $('#sh').innerHTML=`<div class="ar" lang="ar">سورة ${esc(m.ar)}</div><div class="meta">Surah ${esc(m.name)} · ${esc(m.tr)} · ${m.count} ayat · ${m.place==='makkah'?'Makkiyah':'Madaniyyah'}</div>${s.ik?'<p class="iknote">Iktibar ialah renungan ringkas untuk amalan harian, bukan tafsir penuh atau fatwa. Untuk huraian, rujuk kitab tafsir muktabar dan guru.</p>':''}`;
+ $('#sh').innerHTML=`<div class="ar" lang="ar">سورة ${esc(m.ar)}</div><div class="meta">Surah ${esc(m.name)} · ${esc(m.tr)} · ${m.count} ayat · ${m.place==='makkah'?'Makkiyah':'Madaniyyah'}</div>${s.ik?'<p class="iknote">Iktibar dan tadabbur ialah renungan ringkas untuk diri, bukan tafsir penuh atau fatwa. Kisah di sebalik ayat diringkaskan daripada riwayat yang masyhur dalam kitab tafsir. Untuk huraian, rujuk kitab tafsir muktabar dan guru.</p>':''}`;
  let h='';
  if(m.bism)h+=`<section class="v bism"><div class="ws">${wordsHTML({n:1,w:B})}</div></section>`;
- h+=s.v.map(v=>`<section class="v" id="v${c}-${v.n}">${scene(v,c)}<div class="ws">${wordsHTML(v)}<span class="num" aria-label="Ayat ${v.n}">${v.n}</span><span class="wq wq-end vend" title="Hujung ayat: berhenti dan ambil nafas">berhenti (hujung ayat)</span></div><div class="fr">${fullRumi(v)}</div><div class="vf"><p>${esc(v.t)} <span class="k">(${c}:${v.n})</span><button class="bmk${isBm(c,v.n)?' on':''}" type="button" data-n="${v.n}" aria-label="Tanda ayat ${v.n}">🔖 ${isBm(c,v.n)?'Ditanda':'Tanda'}</button></p></div>${s.ik&&s.ik[v.n]?`<div class="ik"><b>Iktibar untuk diri</b><p>${esc(s.ik[v.n])}</p></div>`:''}</section>`).join('');
+ h+=s.v.map(v=>`<section class="v" id="v${c}-${v.n}">${scene(v,c)}<div class="ws">${wordsHTML(v)}<span class="num" aria-label="Ayat ${v.n}">${v.n}</span><span class="wq wq-end vend" title="Hujung ayat: berhenti dan ambil nafas">berhenti (hujung ayat)</span></div><div class="fr">${fullRumi(v)}</div><div class="vf"><p>${esc(v.t)} <span class="k">(${c}:${v.n})</span><button class="bmk${isBm(c,v.n)?' on':''}" type="button" data-n="${v.n}" aria-label="Tanda ayat ${v.n}">🔖 ${isBm(c,v.n)?'Ditanda':'Tanda'}</button></p></div>${s.ik&&s.ik[v.n]?`<div class="ik"><b>Iktibar untuk diri</b><p>${esc(s.ik[v.n])}</p></div>`:''}${s.dt&&s.dt[v.n]&&s.dt[v.n].t?`<div class="td"><b>Tadabbur</b><p>${esc(s.dt[v.n].t)}</p></div>`:''}${s.dt&&s.dt[v.n]&&s.dt[v.n].k?`<div class="ks"><b>Kisah di sebalik ayat</b><p>${esc(s.dt[v.n].k)}</p></div>`:''}</section>`).join('');
  $('#mn').innerHTML=(first?resumeCard():'')+h;first=false;
  jump(n);
 }
 function goV(el){if(!el)return;let k=0,lt=null;const st=()=>{const off=(document.querySelector('.bar').getBoundingClientRect().bottom||0)+8;scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:'instant'});const t=Math.round(el.getBoundingClientRect().top);if(t!==lt&&++k<25){lt=t;setTimeout(st,80)}};st()}
 function jump(n){if(n)requestAnimationFrame(()=>goV(document.getElementById(`v${cur}-${n}`)));else scrollTo(0,0)}
-function load(c){return cache[c]||(cache[c]=Promise.all([fetch(`s/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(`r/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,k])=>{d.ik=k;return d}).catch(e=>{delete cache[c];throw e}))}
+function load(c){return cache[c]||(cache[c]=Promise.all([fetch(`s/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(`r/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null),fetch(`d/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,k,t])=>{d.ik=k;d.dt=t;return d}).catch(e=>{delete cache[c];throw e}))}
 $('#su').onchange=()=>{location.hash=slug(C[$('#su').value-1])};
 $('#go').onchange=()=>{const n=+$('#go').value;if(cur&&n>=1&&n<=C[cur-1].count)goV(document.getElementById(`v${cur}-${n}`))};
-const opts=[['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW'],['oF','noF'],['oS','noS'],['oK','noK']];
+const opts=[['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW'],['oF','noF'],['oS','noS'],['oK','noK'],['oD','noD'],['oQ','noQ']];
 let saved={};try{saved=JSON.parse(localStorage.getItem('qwbw')||'{}')}catch(e){}
 for(const [id,cl] of opts){const el=$('#'+id);if(id in saved)el.checked=saved[id];const ap=()=>{if(cl)document.body.classList.toggle(cl,!el.checked)};ap();el.onchange=()=>{ap();saved[id]=el.checked;try{localStorage.setItem('qwbw',JSON.stringify(saved))}catch(e){}}}
 try{localStorage.removeItem('ghtok');localStorage.removeItem('imgs')}catch(e){}
