@@ -235,6 +235,7 @@ body.noD .td,body.noQ .ks{display:none}
 <div id="opts" hidden>
 <label class="tg"><input type="checkbox" id="oL" checked>Kiri → kanan</label>
 <label class="tg"><input type="checkbox" id="oR" checked>Rumi</label>
+<label class="tg"><input type="checkbox" id="oZ" checked>Rumi mudah sebut</label>
 <label class="tg"><input type="checkbox" id="oF" checked>Rumi penuh</label>
 <label class="tg"><input type="checkbox" id="oS">Suku kata</label>
 <label class="tg"><input type="checkbox" id="oM" checked>Makna</label>
@@ -271,11 +272,14 @@ function taj(s){let o='';for(const p of String(s).split(/(<rule class=[\w-]+>|<\
 let C=null,B=null,PRI=[],cur=0,req=0;const cache={};
 const slug=x=>x.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const PS=/[ۖ-ۜ]/,MK={'<':['up','naik'],'~':['flat','datar'],'>':['down','turun']};
+let EZ=true;try{EZ=JSON.parse(localStorage.getItem('qwbw')||'{}').oZ!==false}catch(e){}
+const EM={ā:'a',ī:'i',ū:'u',ḥ:'h',ṣ:'s',ḍ:'d',ṭ:'t',ẓ:'z','‘':"'",'ʿ':"'"};
+const ez=s=>EZ?String(s).replace(/[āīūḥṣḍṭẓ‘ʿ]/g,c=>EM[c]):s;
 function irama(text,cls,end){const madd=/[āīū]/.test(text)||/^madda/.test(cls);if(end==='v')return madd?'<':'>';if(end==='q')return madd?'<':'~';return madd?'<':'~'}
-function syl(w,end){if(!w[3])return esc(w[1]);const cs=w[4]||'',parts=w[3].split('|');return parts.map((x,i)=>{const k=cs.charCodeAt(i)-97,p=k>=0&&k<PRI.length?PRI[k]:'',c=p?'t-'+p:'';const m=x.match(/^(.*?)(\(.*\))?$/);const ir=irama(m[1],p,i===parts.length-1?end:'');return `<span class="sy"><span class="${c}">${esc(m[1])}${m[2]?`<small>${esc(m[2])}</small>`:''}</span><b class="ir ${MK[ir][0]}" title="Nada ${MK[ir][1]}">${esc(ir)}</b></span>`}).map((h,i,a)=>i?(HJ.test(w[1])&&parts[i-1]!=='a'?'<i class="h">-</i>':'<i>-</i>')+h:h).join('')}
+function syl(w,end){if(!w[3])return esc(ez(w[1]));const cs=w[4]||'',parts=w[3].split('|');return parts.map((x,i)=>{const k=cs.charCodeAt(i)-97,p=k>=0&&k<PRI.length?PRI[k]:'',c=p?'t-'+p:'';const m=x.match(/^(.*?)(\(.*\))?$/);const ir=irama(m[1],p,i===parts.length-1?end:'');return `<span class="sy"><span class="${c}">${esc(ez(m[1]))}${m[2]?`<small>${esc(ez(m[2]))}</small>`:''}</span><b class="ir ${MK[ir][0]}" title="Nada ${MK[ir][1]}">${esc(ir)}</b></span>`}).map((h,i,a)=>i?(HJ.test(w[1])&&parts[i-1]!=='a'?'<i class="h">-</i>':'<i>-</i>')+h:h).join('')}
 const HJ=/^(alif|lam|meem|sad|ra|kaf|ha|ya|ain|tta|seen|hha|qaf|noon)(-(alif|lam|meem|sad|ra|kaf|ha|ya|ain|tta|seen|hha|qaf|noon))*$/;
 const TL={madda_normal:['--t-mad','panjang 2'],madda_permissible:['--t-madp','panjang 2/4/6'],madda_obligatory_monfasel:['--t-madw','panjang 4-5'],madda_obligatory_mottasel:['--t-madw','panjang 4-5'],madda_necessary:['--t-madn','panjang 6'],ghunnah:['--t-ghn','dengung'],ikhafa:['--t-ikh','samar + dengung'],ikhafa_shafawi:['--t-ikhs','samar + dengung'],idgham_ghunnah:['--t-idg','masuk + dengung'],idgham_wo_ghunnah:['--t-idgw','masuk'],idgham_shafawi:['--t-idgs','masuk'],iqlab:['--t-iql','jadi m + dengung'],qalaqah:['--t-qal','lantun']};
-function fullRumi(v){const n=v.w.length;let notes=[];const line=v.w.map((w,wi)=>{const q=wqf(w[0]);let s,plain;if(!w[3]){s=esc(w[1]);plain=w[1]}else{const cs=w[4]||'',hj=HJ.test(w[1]);const parts=w[3].split('|').map((x,i,a)=>[(hj&&i&&a[i-1]!=='a'?' ':'')+x.replace(/\(.*\)$/,''),(()=>{const k=cs.charCodeAt(i)-97;return k>=0&&k<PRI.length?PRI[k]:''})()]);plain=parts.map(x=>x[0]).join('');s=parts.map(([t,p])=>p?`<span class="t-${p}">${esc(t)}</span>`:esc(t)).join('')}
+function fullRumi(v){const n=v.w.length;let notes=[];const line=v.w.map((w,wi)=>{const q=wqf(w[0]);let s,plain;if(!w[3]){plain=ez(w[1]);s=esc(plain)}else{const cs=w[4]||'',hj=HJ.test(w[1]);const parts=w[3].split('|').map((x,i,a)=>[(hj&&i&&a[i-1]!=='a'?' ':'')+x.replace(/\(.*\)$/,''),(()=>{const k=cs.charCodeAt(i)-97;return k>=0&&k<PRI.length?PRI[k]:''})()]);plain=ez(parts.map(x=>x[0]).join(''));s=parts.map(([t,p])=>p?`<span class="t-${p}">${esc(ez(t))}</span>`:esc(ez(t))).join('')}
  const tn=tnote(w,1);if(tn||q)notes.push(`<span class="nw"><b>${esc(plain)}</b>${tn}${q?`<span class="wq wqf wq-${q[1]}" title="${q[3]}">${q[2]}</span>`:''}</span>`);
  if(wi===n-1)notes.push('<span class="nw"><span class="wq wqf wq-end" title="Hujung ayat: berhenti dan ambil nafas">berhenti (hujung ayat)</span></span>');
  return s}).join(' ');return `<span class="frl">${line}</span><span class="frn">${notes.join('')}</span>`}
@@ -430,9 +434,9 @@ function jump(n){if(n)requestAnimationFrame(()=>goV(document.getElementById(`v${
 function load(c){return cache[c]||(cache[c]=Promise.all([fetch(`s/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(`r/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null),fetch(`d/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,k,t])=>{d.ik=k;d.dt=t;return d}).catch(e=>{delete cache[c];throw e}))}
 $('#su').onchange=()=>{location.hash=slug(C[$('#su').value-1])};
 $('#go').onchange=()=>{const n=+$('#go').value;if(cur&&n>=1&&n<=C[cur-1].count)goV(document.getElementById(`v${cur}-${n}`))};
-const opts=[['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW'],['oF','noF'],['oS','noS'],['oK','noK'],['oD','noD'],['oQ','noQ']];
+const opts=[['oZ',''],['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW'],['oF','noF'],['oS','noS'],['oK','noK'],['oD','noD'],['oQ','noQ']];
 let saved={};try{saved=JSON.parse(localStorage.getItem('qwbw')||'{}')}catch(e){}
-for(const [id,cl] of opts){const el=$('#'+id);if(id in saved)el.checked=saved[id];const ap=()=>{if(cl)document.body.classList.toggle(cl,!el.checked)};ap();el.onchange=()=>{ap();saved[id]=el.checked;try{localStorage.setItem('qwbw',JSON.stringify(saved))}catch(e){}}}
+for(const [id,cl] of opts){const el=$('#'+id);if(id in saved)el.checked=saved[id];const ap=()=>{if(cl)document.body.classList.toggle(cl,!el.checked)};ap();el.onchange=()=>{ap();saved[id]=el.checked;try{localStorage.setItem('qwbw',JSON.stringify(saved))}catch(e){}if(id==='oZ'){EZ=el.checked;location.reload()}}}
 try{localStorage.removeItem('ghtok');localStorage.removeItem('imgs')}catch(e){}
 // ---- cinematic player ----
 const FX=[['fall',/bintang\S*\s+(gugur|jatuh|berselerak|bertaburan|berguguran|pudar|malap)/],['sun',/matahari\s+(dilingkari|digulung|hilang|dikumpulkan|gerhana)|gerhana/],['mtfly',/gunung\S*\s*(di ?terbangkan|dihancur|hancur|debu|digerakkan|berjalan|dicabut|bertaburan|seperti bulu)/],['sea',/laut\S*\s+(meluap|pecah|dinyala|dipanaskan|bergelora|bercampur)/],['split',/langit\s+(terbelah|pecah|ditanggalkan|dibelah|digulung|terbuka|merekah)/],['fire',/neraka\s+(dinyala|menjulang)|api\s+yang\s+(menyala|marak)|neraka/],['gold',/syurga\s+(didekatkan|disediakan)|syurga/],['quake',/gempa|bergoncang|digoncang|gegaran/],['doom',/kiamat|hari kiamat|azab|seksa|celaka/]];
