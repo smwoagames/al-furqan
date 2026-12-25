@@ -6,6 +6,7 @@
 <title>Al-Quran perkataan demi perkataan</title>
 <meta name="description" content="Al-Quran perkataan demi perkataan: tajwid berwarna, rumi, makna dan terjemahan Bahasa Melayu untuk 114 surah.">
 <link rel="manifest" href="manifest.webmanifest">
+<script>try{var t=localStorage.getItem("qth");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,11 +21,11 @@
 <style>
 :root{color-scheme:light dark;
 --ink:light-dark(#141a2b,#eef1fb);--mute:light-dark(#5b6478,#a7b0c6);
---acc:light-dark(#4b4fd8,#a9b4ff);--acc2:light-dark(#0f8f8a,#6fe0d6);
+--acc:light-dark(#17705a,#5fd6b2);--acc2:light-dark(#a8761a,#e5bf62);
 --glass:light-dark(rgba(255,255,255,.52),rgba(28,34,56,.52));--glass2:light-dark(rgba(255,255,255,.34),rgba(28,34,56,.38));
 --edge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.16));--shine:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));
 --shadow:light-dark(0 10px 30px rgba(40,60,110,.14),0 12px 34px rgba(0,0,0,.45));
---base:light-dark(#dfe6f1,#0b1020);
+--base:light-dark(#e9efe9,#0a1512);
 --hl:light-dark(#ffd86b,#7a5a00);
 --t-grey:light-dark(#8d93a0,#8b93a6);--t-mad:light-dark(#2f63e8,#86a8ff);--t-madp:light-dark(#3a43e0,#9aa1ff);--t-madn:light-dark(#000eb0,#b4b9ff);--t-madw:light-dark(#1d3aa8,#a3b8ff);
 --t-qal:light-dark(#d1000a,#ff7b7b);--t-ikh:light-dark(#8e00a0,#e690f4);--t-ikhs:light-dark(#c400a8,#ff8aea);--t-idg:light-dark(#0f8a6a,#52dcb4);--t-idgw:light-dark(#178a00,#8be46a);
@@ -33,12 +34,22 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;background:var(--base)}
 body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:
-radial-gradient(38% 30% at 12% 14%,light-dark(rgba(255,150,90,.55),rgba(255,120,70,.28)),transparent 70%),
-radial-gradient(34% 30% at 88% 10%,light-dark(rgba(120,110,255,.5),rgba(110,90,255,.34)),transparent 70%),
-radial-gradient(40% 34% at 80% 70%,light-dark(rgba(70,210,200,.45),rgba(40,190,180,.24)),transparent 70%),
-radial-gradient(36% 30% at 14% 82%,light-dark(rgba(110,170,255,.5),rgba(70,120,255,.26)),transparent 70%),
-radial-gradient(30% 26% at 50% 46%,light-dark(rgba(255,120,190,.3),rgba(220,80,170,.16)),transparent 70%),
-linear-gradient(160deg,light-dark(#eef2f8,#0d1326),light-dark(#d6deeb,#080c18))}
+radial-gradient(38% 30% at 12% 14%,light-dark(rgba(229,191,98,.45),rgba(229,191,98,.16)),transparent 70%),
+radial-gradient(34% 30% at 88% 10%,light-dark(rgba(60,190,150,.4),rgba(60,190,150,.22)),transparent 70%),
+radial-gradient(40% 34% at 80% 70%,light-dark(rgba(90,170,200,.32),rgba(40,150,170,.18)),transparent 70%),
+radial-gradient(36% 30% at 14% 82%,light-dark(rgba(110,200,160,.4),rgba(40,160,120,.2)),transparent 70%),
+linear-gradient(160deg,light-dark(#f2f6f0,#0c1a16),light-dark(#d9e4da,#07100d))}
+:root[data-theme=carbon]{color-scheme:dark;--base:#0b0b0c;--glass:rgba(30,32,34,.58);--glass2:rgba(18,19,20,.5);--edge:rgba(255,255,255,.14);--shine:rgba(255,255,255,.1);--shadow:0 12px 34px rgba(0,0,0,.6);--mute:#a4abad;--acc:#5fd6b2;--acc2:#e5bf62}
+:root[data-theme=carbon] body::before{background:
+radial-gradient(60% 40% at 50% -10%,rgba(255,255,255,.1),transparent 70%),
+radial-gradient(40% 30% at 88% 100%,rgba(95,214,178,.1),transparent 70%),
+linear-gradient(135deg,#0f0f10 25%,transparent 25%) -4px 0/8px 8px,
+linear-gradient(225deg,#1c1d1e 25%,transparent 25%) -4px 0/8px 8px,
+linear-gradient(315deg,#0f0f10 25%,transparent 25%) 0 0/8px 8px,
+linear-gradient(45deg,#1c1d1e 25%,#090909 25%) 0 0/8px 8px}
+:root[data-theme=carbon] .v,:root[data-theme=carbon] .v:nth-child(n){background:linear-gradient(180deg,var(--shine) -80%,var(--glass) 35%,var(--glass2))}
+.thp{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 6px 0 14px;border:1px solid var(--edge);border-radius:22px;font-size:14px;font-weight:600;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08))}
+.thp select{height:34px;border:0;background:transparent;box-shadow:none;padding:0 8px}
 button,select,input{font:inherit;color:inherit}
 .gl{background:linear-gradient(180deg,var(--shine) -60%,var(--glass) 40%,var(--glass2));border:1px solid var(--edge);box-shadow:var(--shadow),inset 0 1px 0 var(--shine);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
 header{max-width:1100px;margin:14px auto 0;padding:18px 20px 16px;border-radius:28px}
@@ -61,9 +72,9 @@ select{padding:0 14px;font-size:16px;font-weight:600;max-width:100%}
 main{max-width:1100px;margin:0 auto;padding:0 8px 80px}
 .v{content-visibility:auto;contain-intrinsic-size:auto 320px;margin:14px 0;border-radius:26px;padding:12px 10px 14px;scroll-margin-top:84px;
 background:linear-gradient(180deg,var(--shine) -80%,var(--glass) 35%,var(--glass2));border:1px solid var(--edge);box-shadow:var(--shadow),inset 0 1px 0 var(--shine)}
-.v:nth-child(4n+2){background:linear-gradient(180deg,var(--shine) -80%,light-dark(rgba(255,236,226,.6),rgba(70,40,40,.45)) 35%,var(--glass2))}
-.v:nth-child(4n+3){background:linear-gradient(180deg,var(--shine) -80%,light-dark(rgba(232,232,255,.6),rgba(44,40,80,.48)) 35%,var(--glass2))}
-.v:nth-child(4n){background:linear-gradient(180deg,var(--shine) -80%,light-dark(rgba(224,248,246,.6),rgba(30,60,64,.45)) 35%,var(--glass2))}
+.v:nth-child(4n+2){background:linear-gradient(180deg,var(--shine) -80%,light-dark(rgba(255,246,222,.62),rgba(60,52,30,.42)) 35%,var(--glass2))}
+.v:nth-child(4n+3){background:linear-gradient(180deg,var(--shine) -80%,light-dark(rgba(226,244,236,.62),rgba(28,56,46,.46)) 35%,var(--glass2))}
+.v:nth-child(4n){background:linear-gradient(180deg,var(--shine) -80%,light-dark(rgba(236,246,240,.62),rgba(26,50,48,.45)) 35%,var(--glass2))}
 .v.bism{background:light-dark(rgba(255,255,255,.28),rgba(255,255,255,.04));border-style:dashed}
 .ws{display:flex;flex-wrap:wrap;direction:rtl;gap:4px 0}
 body:not(.rtlW) .ws{direction:ltr}body:not(.rtlW) .w{border-inline-start:0;border-inline-end:1px solid light-dark(rgba(40,60,110,.12),rgba(255,255,255,.1))}
@@ -105,7 +116,7 @@ body:not(.noW) .wk-sakt{background:rgba(139,92,246,.22);box-shadow:inset 0 0 0 2
 .w .r{font-size:15.5px;line-height:1.3;color:var(--ink);font-weight:700;letter-spacing:.01em}
 .w .r{display:flex;align-items:flex-start;justify-content:center;flex-wrap:nowrap}.sy{display:inline-flex;flex-direction:column;align-items:center}
 .ir{font:800 13px/1 Figtree,system-ui,sans-serif;margin-top:3px;padding:2px 6px;border-radius:9px;border:1px solid var(--edge);background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.07))}
-.ir.up{color:light-dark(#c2410c,#ffab70)}.ir.flat{color:var(--mute)}.ir.down{color:light-dark(#4b4fd8,#a9b4ff)}body.noI .ir{display:none}
+.ir.up{color:light-dark(#c2410c,#ffab70)}.ir.flat{color:var(--mute)}.ir.down{color:light-dark(#17705a,#a9b4ff)}body.noI .ir{display:none}
 .w .r i{font-style:normal;color:var(--mute);font-weight:400;padding:0 1px}.w .r small{display:none}
 body.noS .w .r i{display:none}body.noS .w .r i.h{display:inline;visibility:hidden}
 .w .a{padding-bottom:.22em}
@@ -117,7 +128,7 @@ body.noF .fr{display:none}
 body.noK .ik,body.noK .iknote{display:none}
 .w .m{font-size:14.5px;line-height:1.25;color:var(--acc);font-weight:600;margin-top:3px}
 .num{align-self:center;display:grid;place-items:center;width:42px;height:42px;margin:0 6px;border-radius:50%;flex:none;font-weight:800;font-size:14px;color:#fff;
-background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.55),transparent 40%),linear-gradient(160deg,#6c7bff,#4b4fd8);box-shadow:0 4px 12px rgba(75,79,216,.35),inset 0 0 0 3px rgba(255,255,255,.35)}
+background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.55),transparent 40%),linear-gradient(160deg,#2aa384,#17705a);box-shadow:0 4px 12px rgba(75,79,216,.35),inset 0 0 0 3px rgba(255,255,255,.35)}
 .vf{display:flex;gap:10px;align-items:flex-start;margin:10px 4px 0;padding:10px 14px;border-radius:18px;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.05));border:1px solid var(--edge)}
 .vf p{margin:0;flex:1;font-size:16px}
 .k{font-size:13px;color:var(--mute);margin-inline-start:4px}
@@ -202,7 +213,7 @@ body.noA .scn.aiv{display:none}
 #bmp li small{font-weight:400;opacity:.7}#bmp .x{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:none;cursor:pointer}
 #bmp .em{opacity:.7;font-size:14px;margin:4px 0 10px}
 .resume{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0;padding:12px 14px;border-radius:22px;font-weight:600}
-.resume a{padding:9px 16px;border-radius:18px;background:linear-gradient(160deg,#6c7bff,#4b4fd8);color:#fff;text-decoration:none;font-weight:700}
+.resume a{padding:9px 16px;border-radius:18px;background:linear-gradient(160deg,#2aa384,#17705a);color:#fff;text-decoration:none;font-weight:700}
 .bmk{float:right;margin-left:8px;border:1px solid var(--edge);border-radius:16px;padding:4px 10px;font-size:13px;font-weight:700;background:none;cursor:pointer;opacity:.75}
 .bmk.on{opacity:1;background:linear-gradient(160deg,#fbbf24,#f59e0b);color:#3b2300;border-color:transparent}
 @media(max-width:600px){#bmp{margin-inline:8px}}
@@ -233,6 +244,7 @@ body.noD .td,body.noQ .ks{display:none}
 <input id="go" type="number" min="1" inputmode="numeric" placeholder="Ayat" aria-label="Pergi ke ayat">
 <button id="opGo" class="pb" type="button" aria-expanded="false" aria-controls="opts">⚙ Paparan</button>
 <div id="opts" hidden>
+<label class="thp">Tema <select id="oTh" aria-label="Tema"><option value="">Auto</option><option value="light">Cerah</option><option value="dark">Gelap</option><option value="carbon">Carbon fibre</option></select></label>
 <label class="tg"><input type="checkbox" id="oL" checked>Kiri → kanan</label>
 <label class="tg"><input type="checkbox" id="oR" checked>Rumi</label>
 <label class="tg"><input type="checkbox" id="oZ" checked>Rumi mudah sebut</label>
@@ -493,6 +505,7 @@ function bmPanel(){const p=$('#bmp');
  let o='<h3>Bacaan terakhir</h3>'+(LAST&&C[LAST.c-1]?`<ul><li><a href="${vlink(LAST.c,LAST.n)}">▶ Sambung: ${vname(LAST.c,LAST.n)}</a></li></ul>`:'<p class="em">Belum ada. Kedudukan bacaan disimpan sendiri bila anda menatal.</p>');
  o+='<h3>Penanda saya</h3>'+(BM.length?'<ul>'+BM.map((b,i)=>`<li><a href="${vlink(b.c,b.n)}">🔖 ${vname(b.c,b.n)} <small>· ${new Date(b.t).toLocaleDateString('ms-MY')}</small></a><button class="x" type="button" data-i="${i}" aria-label="Buang penanda">✕</button></li>`).join('')+'</ul>':'<p class="em">Tekan butang 🔖 Tanda pada mana-mana ayat untuk menyimpannya di sini.</p>');
  p.innerHTML=o}
+(()=>{const th=$('#oTh');let v='';try{v=localStorage.getItem('qth')||''}catch(e){}th.value=v;const mc=()=>{const c=v==='carbon'?'#0b0b0c':v==='dark'?'#0a1512':v==='light'?'#e9efe9':null;if(c)document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.setAttribute('content',c))};mc();th.onchange=()=>{v=th.value;try{v?localStorage.setItem('qth',v):localStorage.removeItem('qth')}catch(e){}v?document.documentElement.dataset.theme=v:delete document.documentElement.dataset.theme;mc()}})();
 $('#opGo').onclick=()=>{const o=$('#opts');o.hidden=!o.hidden;$('#opGo').setAttribute('aria-expanded',!o.hidden)};
 $('#bmGo').onclick=()=>{const p=$('#bmp');p.hidden=!p.hidden;$('#bmGo').setAttribute('aria-expanded',!p.hidden);if(!p.hidden)bmPanel()};
 $('#bmp').onclick=e=>{const x=e.target.closest('.x');if(x){const b=BM.splice(+x.dataset.i,1)[0];SS('qbm',BM);bmPanel();if(b&&b.c===cur)bmBtn(b.n);return}
