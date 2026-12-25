@@ -56,9 +56,24 @@ header{max-width:1100px;margin:14px auto 0;padding:18px 20px 16px;border-radius:
 .wrap{max-width:1100px;margin:0 auto}
 h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
 header p{margin:0;color:var(--mute);font-size:15px}
-.bar{position:sticky;top:8px;z-index:5;max-width:1100px;margin:12px auto 0;padding:8px;border-radius:26px}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#opts{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px}#opts[hidden]{display:none}
+.bar{position:fixed;z-index:20;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:6px;border-radius:28px}
+.bar .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nv{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border:0;border-radius:22px;background:none;font-size:12px;font-weight:700;color:var(--mute);cursor:pointer}
+.nv .g{font-size:20px;line-height:1.2}
+.nv.on{color:var(--acc);background:light-dark(rgba(23,112,90,.12),rgba(95,214,178,.14))}
+.sheet{position:fixed;z-index:19;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 74px);max-width:520px;max-height:min(68vh,560px);overflow:auto;margin:0 auto;padding:14px;border-radius:26px}
+.sheet{background:light-dark(rgba(255,255,255,.86),rgba(18,26,24,.88))}:root[data-theme=carbon] .sheet{background:rgba(22,23,24,.9)}
+.sheet[hidden]{display:none}
+#opts.sheet:not([hidden]){display:flex;flex-wrap:wrap;gap:8px}
+.sph{display:flex;gap:8px;position:sticky;top:-14px;margin:-14px -14px 8px;padding:14px;z-index:1;border-radius:26px 26px 0 0;background:inherit}
+#sq,#go{height:44px;border:1px solid var(--edge);border-radius:22px;padding:0 14px;font-size:16px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1))}
+#sq{flex:1}#go{width:84px}
+#sl{list-style:none;margin:0;padding:0}
+#sl li button{width:100%;display:flex;align-items:center;gap:12px;padding:9px 4px;border:0;border-bottom:1px solid var(--edge);background:none;text-align:start;cursor:pointer}
+#sl .n{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;font-size:13px;font-weight:800;color:var(--acc);background:light-dark(rgba(23,112,90,.1),rgba(95,214,178,.12))}
+#sl .nm{flex:1}#sl .nm b{display:block;font-size:15px}#sl .nm small{color:var(--mute);font-size:12.5px}
+#sl .ar{font-family:'Amiri Quran',serif;font-size:20px;color:var(--acc)}
+#sl li.cur .n{background:var(--acc);color:#fff}
 select,.bar input[type=number],.tg{height:44px;border:1px solid var(--edge);border-radius:22px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 var(--shine),0 2px 8px light-dark(rgba(40,60,110,.08),rgba(0,0,0,.3))}
 select{padding:0 14px;font-size:16px;font-weight:600;max-width:100%}
 .bar input[type=number]{width:90px;padding:0 14px;font-size:16px}
@@ -69,8 +84,8 @@ select{padding:0 14px;font-size:16px;font-weight:600;max-width:100%}
 .sh{text-align:center;padding:26px 16px 8px}
 .sh .ar{font-family:'Amiri Quran',serif;font-size:clamp(40px,9vw,64px);line-height:1.6;color:var(--acc)}
 .sh .meta{color:var(--mute);font-size:15px;font-weight:600}
-main{max-width:1100px;margin:0 auto;padding:0 8px 80px}
-.v{content-visibility:auto;contain-intrinsic-size:auto 320px;margin:14px 0;border-radius:26px;padding:12px 10px 14px;scroll-margin-top:84px;
+main{max-width:1100px;margin:0 auto;padding:0 8px 120px}
+.v{content-visibility:auto;contain-intrinsic-size:auto 320px;margin:14px 0;border-radius:26px;padding:12px 10px 14px;scroll-margin-top:16px;
 background:linear-gradient(180deg,var(--shine) -80%,var(--glass) 35%,var(--glass2));border:1px solid var(--edge);box-shadow:var(--shadow),inset 0 1px 0 var(--shine)}
 .v:nth-child(4n+2){background:linear-gradient(180deg,var(--shine) -80%,light-dark(rgba(255,246,222,.62),rgba(60,52,30,.42)) 35%,var(--glass2))}
 .v:nth-child(4n+3){background:linear-gradient(180deg,var(--shine) -80%,light-dark(rgba(226,244,236,.62),rgba(28,56,46,.46)) 35%,var(--glass2))}
@@ -207,7 +222,7 @@ body.noA .scn.aiv{display:none}
 .twk{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){#cine *{animation:none!important}}
 .pb{height:44px;padding:0 14px;border:1px solid var(--edge);border-radius:22px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 var(--shine),0 2px 8px light-dark(rgba(40,60,110,.08),rgba(0,0,0,.3));font-size:14px;font-weight:700;cursor:pointer}
-#bmp{max-width:1100px;margin:10px auto 0;padding:14px 16px;border-radius:22px}
+#bmp{padding:14px 16px}
 #bmp h3{margin:0 0 8px;font-size:15px}#bmp ul{list-style:none;margin:0;padding:0}#bmp li{display:flex;gap:8px;align-items:center;margin:6px 0}
 #bmp li a{flex:1;color:inherit;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:14px;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.07))}
 #bmp li small{font-weight:400;opacity:.7}#bmp .x{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:none;cursor:pointer}
@@ -216,7 +231,7 @@ body.noA .scn.aiv{display:none}
 .resume a{padding:9px 16px;border-radius:18px;background:linear-gradient(160deg,#2aa384,#17705a);color:#fff;text-decoration:none;font-weight:700}
 .bmk{float:right;margin-left:8px;border:1px solid var(--edge);border-radius:16px;padding:4px 10px;font-size:13px;font-weight:700;background:none;cursor:pointer;opacity:.75}
 .bmk.on{opacity:1;background:linear-gradient(160deg,#fbbf24,#f59e0b);color:#3b2300;border-color:transparent}
-@media(max-width:600px){#bmp{margin-inline:8px}}
+
 .fr .frl{display:block}
 .frn{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--edge);font-size:13px;font-weight:600}
 .frn .nw{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}.frn b{font-weight:700;opacity:.8}
@@ -237,13 +252,18 @@ body.noD .td,body.noQ .ks{display:none}
 </style>
 </head>
 <body class="noI">
-<div class="bar gl"><div class="wrap">
-<select id="su" aria-label="Pilih surah"></select>
-<button id="bmGo" class="pb" type="button" aria-expanded="false">🔖 Penanda</button>
-<button id="cineGo" type="button" hidden>▶ Tayang</button>
-<input id="go" type="number" min="1" inputmode="numeric" placeholder="Ayat" aria-label="Pergi ke ayat">
-<button id="opGo" class="pb" type="button" aria-expanded="false" aria-controls="opts">⚙ Paparan</button>
-<div id="opts" hidden>
+<nav class="bar gl" aria-label="Navigasi utama"><div class="wrap">
+<button id="rdGo" class="nv on" type="button"><span class="g">📖</span>Baca</button>
+<button id="suGo" class="nv" type="button" aria-expanded="false" aria-controls="sp"><span class="g">☰</span>Surah</button>
+<button id="bmGo" class="nv" type="button" aria-expanded="false"><span class="g">🔖</span>Penanda</button>
+<button id="opGo" class="nv" type="button" aria-expanded="false" aria-controls="opts"><span class="g">◐</span>Paparan</button>
+</div></nav>
+<div id="sp" class="gl sheet" hidden>
+<div class="sph"><input id="sq" type="search" placeholder="Cari surah…" aria-label="Cari surah" autocomplete="off"><input id="go" type="number" min="1" inputmode="numeric" placeholder="Ayat" aria-label="Pergi ke ayat"></div>
+<ul id="sl"></ul>
+<select id="su" aria-label="Pilih surah" hidden></select><button id="cineGo" type="button" hidden>▶ Tayang</button>
+</div>
+<div id="opts" class="gl sheet" hidden>
 <label class="thp">Tema <select id="oTh" aria-label="Tema"><option value="">Auto</option><option value="light">Cerah</option><option value="dark">Gelap</option><option value="carbon">Carbon fibre</option></select></label>
 <label class="tg"><input type="checkbox" id="oL" checked>Kiri → kanan</label>
 <label class="tg"><input type="checkbox" id="oR" checked>Rumi</label>
@@ -259,8 +279,7 @@ body.noD .td,body.noQ .ks{display:none}
 <label class="tg"><input type="checkbox" id="oW" checked>Waqaf</label>
 <label class="tg" hidden><input type="checkbox" id="oA" checked>Animasi</label>
 </div>
-</div></div>
-<div id="bmp" class="gl" hidden></div>
+<div id="bmp" class="gl sheet" hidden></div>
 <details id="lgd" class="gl"><summary>Petunjuk warna tajwid dan tanda waqaf</summary><div class="lg" id="lg"></div><p class="src">Sumber teks, tajwid dan makna: <a href="https://quran.com">Quran.com</a>. Terjemahan: Abdullah Muhammad Basmeih.</p></details>
 <div class="sh" id="sh"></div>
 <div id="cine" hidden role="dialog" aria-label="Tayangan ayat"><div class="cv-sky" id="cvSky"></div><div class="cv-ai" id="cvAi"></div><div class="cv-fx" id="cvFx"></div><div class="cv-scene" id="cvScene"></div><div class="cv-shade"></div><div class="cv-prog" id="cvProg"></div><div class="cv-top"><b id="cvT"></b><button class="cv-btn" id="cvX" aria-label="Tutup">✕</button></div><div class="cv-cap" id="cvCap"></div><div class="cv-bar"><button class="cv-btn" id="cvPrev" aria-label="Ayat sebelum">‹</button><button class="cv-btn" id="cvPlay" aria-label="Main atau jeda">❚❚</button><button class="cv-btn" id="cvNext" aria-label="Ayat seterusnya">›</button></div></div>
@@ -441,7 +460,7 @@ function render(c,s,n){
  $('#mn').innerHTML=(first?resumeCard():'')+h;first=false;
  jump(n);
 }
-function goV(el){if(!el)return;let k=0,lt=null;const st=()=>{const off=(document.querySelector('.bar').getBoundingClientRect().bottom||0)+8;scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:'instant'});const t=Math.round(el.getBoundingClientRect().top);if(t!==lt&&++k<25){lt=t;setTimeout(st,80)}};st()}
+function goV(el){if(!el)return;let k=0,lt=null;const st=()=>{const off=16;scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:'instant'});const t=Math.round(el.getBoundingClientRect().top);if(t!==lt&&++k<25){lt=t;setTimeout(st,80)}};st()}
 function jump(n){if(n)requestAnimationFrame(()=>goV(document.getElementById(`v${cur}-${n}`)));else scrollTo(0,0)}
 function load(c){return cache[c]||(cache[c]=Promise.all([fetch(`s/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(`r/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null),fetch(`d/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,k,t])=>{d.ik=k;d.dt=t;return d}).catch(e=>{delete cache[c];throw e}))}
 $('#su').onchange=()=>{location.hash=slug(C[$('#su').value-1])};
@@ -507,6 +526,16 @@ function bmPanel(){const p=$('#bmp');
  p.innerHTML=o}
 (()=>{const th=$('#oTh');let v='';try{v=localStorage.getItem('qth')||''}catch(e){}th.value=v;const mc=()=>{const c=v==='carbon'?'#0b0b0c':v==='dark'?'#0a1512':v==='light'?'#e9efe9':null;if(c)document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.setAttribute('content',c))};mc();th.onchange=()=>{v=th.value;try{v?localStorage.setItem('qth',v):localStorage.removeItem('qth')}catch(e){}v?document.documentElement.dataset.theme=v:delete document.documentElement.dataset.theme;mc()}})();
 $('#opGo').onclick=()=>{const o=$('#opts');o.hidden=!o.hidden;$('#opGo').setAttribute('aria-expanded',!o.hidden)};
+function suList(){const q=($('#sq').value||'').trim().toLowerCase();$('#sl').innerHTML=C.filter(m=>!q||(m.id+' '+m.name+' '+m.tr).toLowerCase().includes(q)||String(m.id)===q).map(m=>`<li${m.id===cur?' class="cur"':''}><button type="button" data-c="${m.id}"><span class="n">${m.id}</span><span class="nm"><b>${esc(m.name)}</b><small>${esc(m.tr)} · ${m.count} ayat</small></span><span class="ar" lang="ar">${esc(m.ar)}</span></button></li>`).join('')}
+const PN=[['suGo','sp'],['bmGo','bmp'],['opGo','opts']];
+function closeP(ex){for(const [b,p] of PN)if(p!==ex){$('#'+p).hidden=true;$('#'+b).setAttribute('aria-expanded','false')}syncNav()}
+function syncNav(){let any=false;for(const [b,p] of PN){const o=!$('#'+p).hidden;$('#'+b).classList.toggle('on',o);any=any||o}$('#rdGo').classList.toggle('on',!any)}
+$('.bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=PN.find(x=>x[0]===b.id);closeP(m?m[1]:null);if(!m){scrollTo({top:0,behavior:'smooth'})}setTimeout(syncNav,0)},true);
+$('#suGo').onclick=()=>{const p=$('#sp');p.hidden=!p.hidden;$('#suGo').setAttribute('aria-expanded',!p.hidden);if(!p.hidden){$('#sq').value='';suList();const c=$('#sl .cur');if(c)c.scrollIntoView({block:'center'})}};
+$('#sq').oninput=suList;
+$('#sl').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;const m=C[b.dataset.c-1];$('#sp').hidden=true;closeP(null);if(+b.dataset.c===cur)scrollTo({top:0,behavior:'smooth'});else location.hash=slug(m)};
+document.addEventListener('click',e=>{if(!e.target.closest('.bar,.sheet,.resume a,.bmb,a'))closeP(null)});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeP(null)});
 $('#bmGo').onclick=()=>{const p=$('#bmp');p.hidden=!p.hidden;$('#bmGo').setAttribute('aria-expanded',!p.hidden);if(!p.hidden)bmPanel()};
 $('#bmp').onclick=e=>{const x=e.target.closest('.x');if(x){const b=BM.splice(+x.dataset.i,1)[0];SS('qbm',BM);bmPanel();if(b&&b.c===cur)bmBtn(b.n);return}
  if(e.target.closest('a')){$('#bmp').hidden=true;$('#bmGo').setAttribute('aria-expanded','false')}};
@@ -514,7 +543,7 @@ function bmBtn(n){const b=document.querySelector(`#v${cur}-${n} .bmk`);if(b){con
 $('#mn').addEventListener('click',e=>{const b=e.target.closest('.bmk');if(!b)return;const n=+b.dataset.n;
  if(isBm(cur,n))BM=BM.filter(x=>!(x.c===cur&&x.n===n));else BM.unshift({c:cur,n,t:Date.now()});SS('qbm',BM);bmBtn(n);if(!$('#bmp').hidden)bmPanel()});
 let svT=0,usr=false;for(const ev of ['touchstart','wheel','keydown','mousedown'])addEventListener(ev,()=>{usr=true},{passive:true});
-addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(()=>{if(!cur||!usr)return;const top=($('.bar').getBoundingClientRect().bottom||0)+10;
+addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(()=>{if(!cur||!usr)return;const top=16;
  for(const el of document.querySelectorAll('#mn section.v[id]')){if(el.getBoundingClientRect().bottom>top){const n=+el.id.split('-')[1];LAST={c:cur,n,t:Date.now()};SS('qlast',LAST);break}}},400)},{passive:true});
 function resumeCard(){if(location.hash||!LAST||!C[LAST.c-1]||(LAST.c===1&&LAST.n<=1))return '';return `<div class="resume gl"><span>Terakhir dibaca: ${vname(LAST.c,LAST.n)}</span><a href="${vlink(LAST.c,LAST.n)}">▶ Sambung bacaan</a></div>`}
 function route(){const h=location.hash.slice(1).toLowerCase();let c=1,n=0,best=0;
