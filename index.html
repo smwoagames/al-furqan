@@ -275,6 +275,13 @@ body.noC .tjn{display:none}
 .tjr h4{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:16px}.tjr h4 .wq{margin:0;max-width:none}.tjr p{margin:0;font-size:14.5px;line-height:1.45}
 .tjr dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14.5px;line-height:1.45}.tjr dt{color:var(--mute);font-weight:700}.tjr dd{margin:0}.tjr dd .a{font-size:24px}.tjp{display:block}
 body.fokus .w .m,body.fokus .tn,body.fokus .wqs,body.fokus .fr,body.fokus .ik,body.fokus .td,body.fokus .ks,body.fokus .vf .tx,body.fokus .iknote:not(.tjn){display:none}
+body .ws .pl{direction:ltr;align-self:center;flex:none;width:44px;height:44px;margin:0 8px 0 4px;padding:0;border:1px solid var(--edge);border-radius:50%;display:grid;place-items:center;color:var(--acc);background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.1));box-shadow:0 2px 8px light-dark(rgba(40,60,110,.12),rgba(0,0,0,.3));cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pl svg{width:20px;height:20px;fill:currentColor}.pl .p2,.pl.on .p1{display:none}.pl.on .p2{display:block}
+body .ws .pl.on{background:var(--acc);color:light-dark(#fff,#06221a);border-color:transparent}.pl.ld svg{animation:tw .6s ease-in-out infinite alternate}
+.pl+.w{border-inline-start:0}
+body .ws .w.now{background:color-mix(in srgb,var(--hl) 50%,transparent);box-shadow:inset 0 0 0 3px var(--ink);border-radius:14px}
+.frl .nb.now{background:color-mix(in srgb,var(--hl) 60%,transparent);border-radius:6px;box-shadow:0 0 0 2px color-mix(in srgb,var(--hl) 60%,transparent)}
+.plm{margin:8px 6px 0;font-size:14px;font-weight:600;color:light-dark(#b91c1c,#ff9c9c)}
 body.fokus .vf{background:none;border:0;padding:0 8px;margin-top:4px}body.fokus .w .a{font-size:clamp(32px,8vw,46px)}body.fokus .w .r{font-size:17px}body.fokus .v{contain-intrinsic-size:auto 220px}
 </style>
 </head>
@@ -293,6 +300,7 @@ body.fokus .vf{background:none;border:0;padding:0 8px;margin-top:4px}body.fokus 
 <div id="opts" class="gl sheet" hidden>
 <label class="tg fkt"><input type="checkbox" id="oX">Mod fokus bacaan <small>Arab dan rumi berwarna sahaja</small></label>
 <label class="thp">Tema <select id="oTh" aria-label="Tema"><option value="">Auto</option><option value="light">Cerah</option><option value="dark">Gelap</option><option value="carbon">Carbon fibre</option></select></label>
+<label class="thp">Qari <select id="oQr" aria-label="Qari untuk audio bacaan"></select></label>
 <label class="tg"><input type="checkbox" id="oL" checked>Kiri → kanan</label>
 <label class="tg"><input type="checkbox" id="oR" checked>Rumi</label>
 <label class="tg"><input type="checkbox" id="oZ" checked>Rumi mudah sebut</label>
@@ -308,7 +316,7 @@ body.fokus .vf{background:none;border:0;padding:0 8px;margin-top:4px}body.fokus 
 <label class="tg"><input type="checkbox" id="oH" checked>Titik harakat</label>
 <label class="tg" hidden><input type="checkbox" id="oA" checked>Animasi</label>
 <details id="lgd"><summary>Petunjuk warna tajwid dan tanda waqaf</summary><p class="lgh">Titik di bawah rumi</p><p class="hrn">Satu titik ialah satu harakat. Titik kosong bermaksud boleh dipanjangkan lagi.</p><div class="hrx" id="hrx"></div><p class="lgh">Warna tajwid</p><div class="lg" id="lg"></div></details>
-<p class="src">Sumber teks, tajwid dan makna: <a href="https://quran.com">Quran.com</a>. Terjemahan: Abdullah Muhammad Basmeih.</p>
+<p class="src">Sumber teks, tajwid dan makna: <a href="https://quran.com">Quran.com</a>. Terjemahan: Abdullah Muhammad Basmeih. Audio bacaan distrim daripada Quran.com dan perlukan internet.</p>
 </div>
 <div id="tjk" class="gl sheet" role="dialog" aria-label="Hukum tajwid perkataan" hidden></div>
 <div id="bmp" class="gl sheet" hidden></div>
@@ -363,7 +371,7 @@ const cl=(p,r)=>p||(r&&/^madda/.test(r[2])?r[2]:'');
 function syl(w,end,hr=[]){if(!w[3])return esc(ez(w[1]));const cs=w[4]||'',parts=w[3].split('|');return parts.map((x,i)=>{const k=cs.charCodeAt(i)-97,p=cl(k>=0&&k<PRI.length?PRI[k]:'',hr[i]),c=p?'t-'+p:'';const m=x.match(/^(.*?)(\(.*\))?$/);const ir=irama(m[1],p,i===parts.length-1?end:'');return `<span class="sy"><span class="${c}">${esc(ez(m[1]))}${m[2]?`<small>${esc(ez(m[2]))}</small>`:''}</span>${dots(hr[i])}<b class="ir ${MK[ir][0]}" title="Nada ${MK[ir][1]}">${esc(ir)}</b></span>`}).map((h,i,a)=>i?(HJ.test(w[1])&&parts[i-1]!=='a'?'<i class="h">-</i>':'<i>-</i>')+h:h).join('')}
 const HJ=/^(alif|lam|meem|sad|ra|kaf|ha|ya|ain|tta|seen|hha|qaf|noon)(-(alif|lam|meem|sad|ra|kaf|ha|ya|ain|tta|seen|hha|qaf|noon))*$/;
 const TL={madda_normal:['--t-mad','panjang 2'],madda_permissible:['--t-madp','panjang 2/4/6'],madda_obligatory_monfasel:['--t-madw','panjang 4-5'],madda_obligatory_mottasel:['--t-madw','panjang 4-5'],madda_necessary:['--t-madn','panjang 6'],ghunnah:['--t-ghn','dengung'],ikhafa:['--t-ikh','samar + dengung'],ikhafa_shafawi:['--t-ikhs','samar + dengung'],idgham_ghunnah:['--t-idg','masuk + dengung'],idgham_wo_ghunnah:['--t-idgw','masuk'],idgham_shafawi:['--t-idgs','masuk'],iqlab:['--t-iql','jadi m + dengung'],qalaqah:['--t-qal','lantun']};
-function fullRumi(v){const HR=har(v);const n=v.w.length;let notes=[];const line=v.w.map((w,wi)=>{const q=wqf(w[0]);let s,plain;if(!w[3]){plain=ez(w[1]);s=esc(plain)}else{const cs=w[4]||'',hj=HJ.test(w[1]);const parts=w[3].split('|').map((x,i,a)=>[(hj&&i&&a[i-1]!=='a'?' ':'')+x.replace(/\(.*\)$/,''),(()=>{const k=cs.charCodeAt(i)-97;return k>=0&&k<PRI.length?PRI[k]:''})()]);plain=parts.map(x=>ez(x[0])).join('');s=`<span class="nb">${parts.map(([t,p],i)=>{const r=HR[wi][i],q=cl(p,r);return q||r?`<span class="hs${q?' t-'+q:''}">${esc(ez(t))}${dots(r)}</span>`:esc(ez(t))}).join('')}</span>`}
+function fullRumi(v){const HR=har(v);const n=v.w.length;let notes=[];const line=v.w.map((w,wi)=>{const q=wqf(w[0]);let s,plain;if(!w[3]){plain=ez(w[1]);s=`<span class="nb">${esc(plain)}</span>`}else{const cs=w[4]||'',hj=HJ.test(w[1]);const parts=w[3].split('|').map((x,i,a)=>[(hj&&i&&a[i-1]!=='a'?' ':'')+x.replace(/\(.*\)$/,''),(()=>{const k=cs.charCodeAt(i)-97;return k>=0&&k<PRI.length?PRI[k]:''})()]);plain=parts.map(x=>ez(x[0])).join('');s=`<span class="nb">${parts.map(([t,p],i)=>{const r=HR[wi][i],q=cl(p,r);return q||r?`<span class="hs${q?' t-'+q:''}">${esc(ez(t))}${dots(r)}</span>`:esc(ez(t))}).join('')}</span>`}
  const tn=tnote(w,1);if(tn||q)notes.push(`<span class="nw"><b>${esc(plain)}</b>${tn}${wqa(w[0]).map(q=>`<span class="wq wqf wq-${q[1]}" title="${q[3]}">${q[2]}</span>`).join('')}</span>`);
  if(wi===n-1)notes.push('<span class="nw"><span class="wq wqf wq-end" title="Hujung ayat: berhenti dan ambil nafas">berhenti (hujung ayat)</span></span>');
  return s}).join(' ');return `<span class="frl">${line}</span><span class="frn">${notes.join('')}</span>`}
@@ -524,12 +532,12 @@ function aiSrc(c,v){if(!v)return null;const n=v.n;if((AI.p[c]||[]).includes(n))r
 function scene(){return ''}
 let first=true,FOK=false;const fokT=()=>FOK?'✕ Tamat mod fokus':'◎ Mod fokus bacaan';
 function render(c,s,n){
- cur=c;cS=s;cardClose();const m=C[c-1];
+ cur=c;cS=s;cardClose();auStop();const m=C[c-1];
  $('#su').value=c;$('#go').max=m.count;$('#go').value='';
  $('#sh').innerHTML=`<div class="ar" lang="ar">سورة ${esc(m.ar)}</div><div class="meta">Surah ${esc(m.name)} · ${esc(m.tr)} · ${m.count} ayat · ${m.place==='makkah'?'Makkiyah':'Madaniyyah'}</div><button class="pb" id="fkb" type="button" aria-pressed="${FOK}">${fokT()}</button><p class="iknote tjn">Ketik perkataan berwarna atau lencana waqaf untuk lihat hukum dan cara sebutnya.</p>${s.ik?'<p class="iknote">Iktibar dan tadabbur ialah renungan ringkas untuk diri, bukan tafsir penuh atau fatwa. Kisah di sebalik ayat diringkaskan daripada riwayat yang masyhur dalam kitab tafsir. Untuk huraian, rujuk kitab tafsir muktabar dan guru.</p>':''}`;
  let h='';
- if(m.bism)h+=`<section class="v bism"><div class="ws">${wordsHTML({n:1,w:B})}</div></section>`;
- h+=s.v.map(v=>`<section class="v" id="v${c}-${v.n}">${scene(v,c)}<div class="ws">${wordsHTML(v)}<span class="num" aria-label="Ayat ${v.n}">${v.n}</span><span class="wq wq-end vend" title="Hujung ayat: berhenti dan ambil nafas">berhenti (hujung ayat)</span></div><div class="fr">${fullRumi(v)}</div><div class="vf"><p><span class="tx">${esc(v.t)}</span> <span class="k">(${c}:${v.n})</span><button class="bmk${isBm(c,v.n)?' on':''}" type="button" data-n="${v.n}" aria-label="Tanda ayat ${v.n}">🔖 ${isBm(c,v.n)?'Ditanda':'Tanda'}</button></p></div>${s.ik&&s.ik[v.n]?`<div class="ik"><b>Iktibar untuk diri</b><p>${esc(s.ik[v.n])}</p></div>`:''}${s.dt&&s.dt[v.n]&&s.dt[v.n].t?`<div class="td"><b>Tadabbur</b><p>${esc(s.dt[v.n].t)}</p></div>`:''}${s.dt&&s.dt[v.n]&&s.dt[v.n].k?`<div class="ks"><b>Kisah di sebalik ayat</b><p>${esc(s.dt[v.n].k)}</p></div>`:''}</section>`).join('');
+ if(m.bism)h+=`<section class="v bism"><div class="ws">${plBtn(1,1,'Dengar bismillah')}${wordsHTML({n:1,w:B})}</div></section>`;
+ h+=s.v.map(v=>`<section class="v" id="v${c}-${v.n}">${scene(v,c)}<div class="ws">${plBtn(c,v.n,'Dengar ayat '+v.n)}${wordsHTML(v)}<span class="num" aria-label="Ayat ${v.n}">${v.n}</span><span class="wq wq-end vend" title="Hujung ayat: berhenti dan ambil nafas">berhenti (hujung ayat)</span></div><div class="fr">${fullRumi(v)}</div><div class="vf"><p><span class="tx">${esc(v.t)}</span> <span class="k">(${c}:${v.n})</span><button class="bmk${isBm(c,v.n)?' on':''}" type="button" data-n="${v.n}" aria-label="Tanda ayat ${v.n}">🔖 ${isBm(c,v.n)?'Ditanda':'Tanda'}</button></p></div>${s.ik&&s.ik[v.n]?`<div class="ik"><b>Iktibar untuk diri</b><p>${esc(s.ik[v.n])}</p></div>`:''}${s.dt&&s.dt[v.n]&&s.dt[v.n].t?`<div class="td"><b>Tadabbur</b><p>${esc(s.dt[v.n].t)}</p></div>`:''}${s.dt&&s.dt[v.n]&&s.dt[v.n].k?`<div class="ks"><b>Kisah di sebalik ayat</b><p>${esc(s.dt[v.n].k)}</p></div>`:''}</section>`).join('');
  $('#mn').innerHTML=(first?resumeCard():'')+h;first=false;
  jump(n);
 }
@@ -598,6 +606,24 @@ addEventListener('keydown',e=>{if($('#cine').hidden)return;if(e.key==='Escape')c
 // Penanda buku: kedudukan terakhir (automatik) dan penanda sendiri
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let BM=LS('qbm',[]),LAST=LS('qlast',null);
+const QR=[[7,'Mishary Alafasy','Alafasy/mp3/'],[9,'Al-Minshawi','Minshawi/Murattal/mp3/'],[3,'As-Sudais','Sudais/mp3/'],[2,'Abdul Basit','AbdulBaset/Murattal/mp3/']];
+let QA=QR.find(q=>q[0]===LS('qqari',7))||QR[0],PL=null;const AU=new Audio(),TM={};AU.preload='none';
+function plBtn(c,n,l){return `<button class="pl" type="button" data-c="${c}" data-n="${n}" data-l="${l}" aria-label="${l}"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>`}
+function auUI(on){PL.b.classList.toggle('on',on);PL.b.setAttribute('aria-label',on?'Jeda bacaan':PL.b.dataset.l)}
+function auMark(from,to){for(const L of PL.els)L.forEach((el,i)=>el.classList.toggle('now',i>=from&&i<=to))}
+function auStop(){if(!PL)return;const p=PL;cancelAnimationFrame(p.f);auMark(-1,-2);p.b.classList.remove('ld');auUI(false);PL=null;AU.pause()}
+function auFail(){const s=PL.s;auStop();if(!s.querySelector('.plm'))s.querySelector('.ws').insertAdjacentHTML('afterend','<p class="plm" role="status">Audio tidak dapat dimainkan. Semak sambungan internet, kemudian cuba lagi.</p>')}
+function auTick(){if(!PL)return;const T=PL.t;if(T){const now=AU.currentTime*100;let to=-1;while(to+1<T.length&&T[to+1]<=now)to++;
+  if(to!==PL.at){PL.at=to;let a=to;while(a>0&&T[a-1]===T[to])a--;auMark(a,to);const el=PL.els[0][a];
+   if(el&&PL.fol){const r=el.getBoundingClientRect();if(r.top<8||r.bottom>innerHeight-96)scrollBy({top:r.top-innerHeight*.3,behavior:'smooth'})}}}
+ if(!AU.paused)PL.f=requestAnimationFrame(auTick)}
+function auPlay(b){if(PL&&PL.b===b){if(AU.paused)AU.play().catch(auErr(PL));else AU.pause();return}
+ auStop();const c=+b.dataset.c,n=+b.dataset.n,s=b.closest('.v'),z=x=>String(x).padStart(3,'0'),k=QA[0]+'/'+c;const m=s.querySelector('.plm');if(m)m.remove();
+ const p=PL={b,s,t:null,at:-1,f:0,fol:true,els:[[...s.querySelectorAll('.ws .w')],[...s.querySelectorAll('.frl .nb')]]};b.classList.add('ld');
+ AU.src='https://verses.quran.com/'+QA[2]+z(c)+z(n)+'.mp3';AU.play().catch(auErr(p));
+ // Tanpa data masa, audio tetap dimainkan tanpa serlahan
+ (TM[k]||(TM[k]=fetch('a/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))).then(d=>{const x=d[n-1];if(x){let t=0;p.t=x.map(y=>t+=y)}}).catch(()=>{delete TM[k]})}
+const auErr=p=>e=>{if(PL===p&&e.name!=='AbortError')auFail()};
 function isBm(c,n){return BM.some(b=>b.c===c&&b.n===n)}
 function vlink(c,n){return '#'+slug(C[c-1])+(n>1?'-'+n:'')}
 function vname(c,n){return `Surah ${esc(C[c-1].name)}, ayat ${n}`}
@@ -636,6 +662,15 @@ function route(){const h=location.hash.slice(1).toLowerCase();let c=1,n=0,best=0
  if(c===cur&&$('#mn .v')){jump(n);return}
  const my=++req;$('#mn').innerHTML='<div id="st">Memuatkan surah…</div>';
  load(c).then(s=>{if(my===req)render(c,s,n)}).catch(()=>{if(my===req)$('#mn').innerHTML='<div id="st">Maaf, surah ini tidak dapat dimuatkan. Cuba muat semula halaman.</div>'})}
+// Audio bacaan per ayat: satu pemain sahaja, mp3 distrim dari Quran.com. Masa perkataan dalam a/<qari>/<surah>.json
+AU.onplaying=()=>{if(PL){PL.b.classList.remove('ld');auUI(true);cancelAnimationFrame(PL.f);auTick()}};
+AU.onwaiting=()=>{if(PL)PL.b.classList.add('ld')};
+AU.onpause=()=>{if(PL&&!AU.ended)auUI(false)};
+AU.onended=()=>auStop();
+AU.onerror=()=>{if(PL)auFail()};
+$('#mn').addEventListener('click',e=>{const b=e.target.closest('.pl');if(b)auPlay(b)});
+for(const ev of ['touchmove','wheel'])addEventListener(ev,()=>{if(PL)PL.fol=false},{passive:true});
+{const o=$('#oQr');o.innerHTML=QR.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('');o.value=QA[0];o.onchange=()=>{auStop();QA=QR.find(q=>q[0]===+o.value);SS('qqari',QA[0])}}
 addEventListener('hashchange',route);
 Promise.all([fetch('c.json').then(r=>r.json())]).then(([d])=>{C=d.c;B=d.bism;PRI=d.pri||[];$('#su').innerHTML=C.map(m=>`<option value="${m.id}">${m.id}. ${esc(m.name)} (${esc(m.tr)})</option>`).join('');route()}).catch(()=>{$('#st').textContent='Maaf, data tidak dapat dimuatkan. Cuba muat semula halaman.'});
 }
