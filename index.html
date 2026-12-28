@@ -250,12 +250,12 @@ body.noC .tn{display:none}
 .td p,.ks p{margin:0;font-size:15.5px;line-height:1.5}
 body.noD .td,body.noQ .ks{display:none}
 .hr{position:absolute;left:50%;top:100%;transform:translateX(-50%);display:flex;gap:1.5px;pointer-events:none}
-.hr.st{display:grid;grid-template-columns:repeat(3,4px)}
+.hr.st{gap:1px}.hr.st1{left:auto;right:2px;transform:none}.hr.st2{left:2px;transform:none}
 .hr i,.w .r .hr i{display:block!important;visibility:visible!important;flex:none;width:4px;height:4px;padding:0;border-radius:50%;background:var(--c);box-sizing:border-box}
 .hr i.o,.w .r .hr i.o{background:none;border:1px solid var(--c)}
 .sy,.hs{position:relative}.nb{white-space:nowrap}
 body:not(.noH) .w .r{padding-bottom:7px}body:not(.noH) .frl{line-height:1.95}body:not(.noH) .tjh b{padding-bottom:6px}
-body:not(.noH) .w .r:has(.hr.st),body:not(.noH) .tjh b:has(.hr.st){padding-bottom:13px}
+.w .r .hr.st i,.hr.st i{width:3px;height:3px}
 .w .r .hr{top:calc(100% + 1px)}.frl .hr,.tjh .hr{top:calc(100% - 1px)}
 body.noH .hr{display:none}
 .hrn{margin:0 0 8px;font-size:13px;color:var(--mute)}.hrx{display:grid;gap:6px;margin-bottom:14px;font-size:14px}.hrx div{display:flex;align-items:center;gap:10px}.hrx .hr{position:static;transform:none;width:44px;gap:2px}body.noH #lgd .hr{display:flex}.hrx .hr i{width:5px;height:5px}
@@ -355,9 +355,9 @@ function har(v){if(v._h)return v._h;const S=[];v.w.forEach((w,wi)=>{if(w[3])w[3]
   else if(nx&&/[nm]$/.test(t)){const o=nx[1],m=t.endsWith('m'),c=NS.includes(p);
    if(m?/^[mb]/.test(o):(IKH.test(o)||/^n/.test(o)||(/^[yw]/.test(o)&&nx[0]!==wi)))r=[2,0,c?p:m?(o[0]==='b'?'ikhafa_shafawi':'ghunnah'):/^n/.test(o)?'ghunnah':/^[yw]/.test(o)?'idgham_ghunnah':'ikhafa']}
   out[wi].push(r)});
- // Dua kumpulan titik panjang yang bersebelahan: susun 3 sebaris supaya tidak bertindih
- const len=r=>r?r[0]+r[1]:0;for(const a of out)a.forEach((r,i)=>{if(len(r)>3&&Math.max(len(a[i-1]),len(a[i+1]))>3)r[3]=1});return v._h=out}
-const dots=r=>r?`<span class="hr${r[3]?' st':''}" style="--c:var(${TV(r[2])})" aria-hidden="true">${'<i></i>'.repeat(r[0])}${'<i class="o"></i>'.repeat(r[1])}</span>`:'';
+ // Dua kumpulan titik panjang yang bersebelahan: kecilkan dan jauhkan dari sempadan suku kata supaya kekal sebaris tanpa bertindih
+ const len=r=>r?r[0]+r[1]:0;for(const a of out)a.forEach((r,i)=>{const L=len(a[i-1]),R=len(a[i+1]);if(r&&L&&len(r)+L>6)r[3]=2;if(r&&R&&len(r)+R>6)r[3]=(r[3]||0)+1});return v._h=out}
+const dots=r=>r?`<span class="hr${r[3]?' st st'+r[3]:''}" style="--c:var(${TV(r[2])})" aria-hidden="true">${'<i></i>'.repeat(r[0])}${'<i class="o"></i>'.repeat(r[1])}</span>`:'';
 // Mad asli biasa tidak diwarnakan oleh data sumber; warnakan pada rumi
 const cl=(p,r)=>p||(r&&/^madda/.test(r[2])?r[2]:'');
 function syl(w,end,hr=[]){if(!w[3])return esc(ez(w[1]));const cs=w[4]||'',parts=w[3].split('|');return parts.map((x,i)=>{const k=cs.charCodeAt(i)-97,p=cl(k>=0&&k<PRI.length?PRI[k]:'',hr[i]),c=p?'t-'+p:'';const m=x.match(/^(.*?)(\(.*\))?$/);const ir=irama(m[1],p,i===parts.length-1?end:'');return `<span class="sy"><span class="${c}">${esc(ez(m[1]))}${m[2]?`<small>${esc(ez(m[2]))}</small>`:''}</span>${dots(hr[i])}<b class="ir ${MK[ir][0]}" title="Nada ${MK[ir][1]}">${esc(ir)}</b></span>`}).map((h,i,a)=>i?(HJ.test(w[1])&&parts[i-1]!=='a'?'<i class="h">-</i>':'<i>-</i>')+h:h).join('')}
