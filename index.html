@@ -249,6 +249,16 @@ body.noC .tn{display:none}
 .td b,.ks b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}.td b{color:light-dark(#1d4ed8,#9cc2ff)}.ks b{color:light-dark(#6d28d9,#cdb4ff)}
 .td p,.ks p{margin:0;font-size:15.5px;line-height:1.5}
 body.noD .td,body.noQ .ks{display:none}
+.hr{position:absolute;left:50%;top:100%;transform:translateX(-50%);display:flex;gap:1.5px;pointer-events:none}
+.hr.st{display:grid;grid-template-columns:repeat(3,4px)}
+.hr i,.w .r .hr i{display:block!important;visibility:visible!important;flex:none;width:4px;height:4px;padding:0;border-radius:50%;background:var(--c);box-sizing:border-box}
+.hr i.o,.w .r .hr i.o{background:none;border:1px solid var(--c)}
+.sy,.hs{position:relative}.nb{white-space:nowrap}
+body:not(.noH) .w .r{padding-bottom:7px}body:not(.noH) .frl{line-height:1.95}body:not(.noH) .tjh b{padding-bottom:6px}
+body:not(.noH) .w .r:has(.hr.st),body:not(.noH) .tjh b:has(.hr.st){padding-bottom:13px}
+.w .r .hr{top:calc(100% + 1px)}.frl .hr,.tjh .hr{top:calc(100% - 1px)}
+body.noH .hr{display:none}
+.hrn{margin:0 0 8px;font-size:13px;color:var(--mute)}.hrx{display:grid;gap:6px;margin-bottom:14px;font-size:14px}.hrx div{display:flex;align-items:center;gap:10px}.hrx .hr{position:static;transform:none;width:44px;gap:2px}body.noH #lgd .hr{display:flex}.hrx .hr i{width:5px;height:5px}
 #lgd{flex:1 1 100%;margin:0;padding:0 14px;border:1px solid var(--edge);border-radius:22px;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.05))}
 #lgd summary{font-size:14px}#opts .src{flex:1 1 100%;margin:2px 4px}.lgh{margin:2px 0 8px;font-weight:800;font-size:14.5px}#lgd .lg{grid-template-columns:1fr}
 #lgd .wql{flex-direction:column;flex-wrap:nowrap}#lgd .wql div{align-items:flex-start;line-height:1.35}#lgd .wql .wq{flex:none;width:76px}
@@ -295,8 +305,9 @@ body.fokus .vf{background:none;border:0;padding:0 8px;margin-top:4px}body.fokus 
 <label class="tg"><input type="checkbox" id="oQ" checked>Kisah</label>
 <label class="tg"><input type="checkbox" id="oC" checked>Tajwid</label>
 <label class="tg"><input type="checkbox" id="oW" checked>Waqaf</label>
+<label class="tg"><input type="checkbox" id="oH" checked>Titik harakat</label>
 <label class="tg" hidden><input type="checkbox" id="oA" checked>Animasi</label>
-<details id="lgd"><summary>Petunjuk warna tajwid dan tanda waqaf</summary><p class="lgh">Warna tajwid</p><div class="lg" id="lg"></div></details>
+<details id="lgd"><summary>Petunjuk warna tajwid dan tanda waqaf</summary><p class="lgh">Titik di bawah rumi</p><p class="hrn">Satu titik ialah satu harakat. Titik kosong bermaksud boleh dipanjangkan lagi.</p><div class="hrx" id="hrx"></div><p class="lgh">Warna tajwid</p><div class="lg" id="lg"></div></details>
 <p class="src">Sumber teks, tajwid dan makna: <a href="https://quran.com">Quran.com</a>. Terjemahan: Abdullah Muhammad Basmeih.</p>
 </div>
 <div id="tjk" class="gl sheet" role="dialog" aria-label="Hukum tajwid perkataan" hidden></div>
@@ -323,6 +334,7 @@ function wqc(t){const q=wqf(t);return q?` wr wr-${q[1]}`:''}
 function wqr(t){const q=wqf(t);return q?`<span class="wq wqs wq-${q[1]}" title="${q[3]}">${WQS[q[1]]}</span>`:''}
 const LGX={madda_obligatory_monfasel:'Panjangkan 4 atau 5 harakat, kerana huruf mad bertemu hamzah.',ham_wasl:'Huruf kelabu dilangkau, tidak dibunyikan.'};
 $('#lg').innerHTML=LG.map(l=>`<div><i style="background:var(${l[1]})"></i><span><b>${l[2]}</b><small>${LGX[l[0]]||TJ[l[0]][1]}</small></span></div>`).join('');
+$('#hrx').innerHTML=[['ghunnah',2,0,'Dengung, 2 harakat'],['madda_normal',2,0,'Mad asli, 2 harakat'],['madda_obligatory_mottasel',4,1,'Mad wajib atau jaiz, 4 atau 5 harakat'],['madda_permissible',2,4,'Bila berhenti, 2, 4 atau 6 harakat'],['madda_necessary',6,0,'Mad lazim, 6 harakat']].map(x=>`<div><span class="hr" style="--c:var(${LG.find(l=>l[0]===x[0])?.[1]||'--t-madw'})">${'<i></i>'.repeat(x[1])}${'<i class="o"></i>'.repeat(x[2])}</span>${x[3]}</div>`).join('');
 $('#lg').insertAdjacentHTML('afterend','<p class="lgh">Tanda waqaf (berhenti atau terus)</p><div class="wql">'+WQ.map(q=>`<div><span class="wq wq-${q[1]}">${q[2]}</span><span><b>${q[3].split(':')[0]}</b><small>${WG[q[1]]}</small></span></div>`).join('')+'</div>');
 const OK=new Set(['ham_wasl','slnt','laam_shamsiyah','madda_normal','madda_permissible','madda_necessary','madda_obligatory_mottasel','madda_obligatory_monfasel','qalaqah','ikhafa','ikhafa_shafawi','idgham_ghunnah','idgham_wo_ghunnah','idgham_shafawi','idgham_mutajanisayn','idgham_mutaqaribayn','iqlab','ghunnah']);
 function taj(s){let o='';for(const p of String(s).split(/(<rule class=[\w-]+>|<\/rule>)/)){const m=p.match(/^<rule class=([\w-]+)>$/);if(m)o+=`<span class="${OK.has(m[1])?'t-'+m[1]:''}">`;else if(p==='</rule>')o+='</span>';else o+=esc(p)}return o}
@@ -333,34 +345,49 @@ let EZ=true;try{EZ=JSON.parse(localStorage.getItem('qwbw')||'{}').oZ!==false}cat
 const EM={ā:'a',ī:'i',ū:'u',ḥ:'h',ṣ:'s',ḍ:'d',ṭ:'t',ẓ:'z','‘':"'",'ʿ':"'"};
 const ez=s=>EZ?String(s).replace(/[āīūḥṣḍṭẓ‘ʿ]/g,c=>EM[c]).replace(/dh/g,'z'):s;
 function irama(text,cls,end){const madd=/[āīū]/.test(text)||/^madda/.test(cls);if(end==='v')return madd?'<':'>';if(end==='q')return madd?'<':'~';return madd?'<':'~'}
-function syl(w,end){if(!w[3])return esc(ez(w[1]));const cs=w[4]||'',parts=w[3].split('|');return parts.map((x,i)=>{const k=cs.charCodeAt(i)-97,p=k>=0&&k<PRI.length?PRI[k]:'',c=p?'t-'+p:'';const m=x.match(/^(.*?)(\(.*\))?$/);const ir=irama(m[1],p,i===parts.length-1?end:'');return `<span class="sy"><span class="${c}">${esc(ez(m[1]))}${m[2]?`<small>${esc(ez(m[2]))}</small>`:''}</span><b class="ir ${MK[ir][0]}" title="Nada ${MK[ir][1]}">${esc(ir)}</b></span>`}).map((h,i,a)=>i?(HJ.test(w[1])&&parts[i-1]!=='a'?'<i class="h">-</i>':'<i>-</i>')+h:h).join('')}
+// Titik harakat: [penuh, pilihan, hukum] bagi setiap suku kata. Titik penuh = kadar minimum, titik kosong = kadar tambahan yang dibenarkan
+const HM={madda_normal:[2,0],madda_permissible:[2,4],madda_obligatory_monfasel:[4,1],madda_obligatory_mottasel:[4,1],madda_necessary:[6,0]};
+const NS=['ghunnah','ikhafa','ikhafa_shafawi','idgham_ghunnah','idgham_shafawi','iqlab'],IKH=/^(sy|th|dh|[tjdzsṣḍṭẓfqk](?!h))/;
+const LV=/[āīū]/;
+function har(v){if(v._h)return v._h;const S=[];v.w.forEach((w,wi)=>{if(w[3])w[3].split('|').forEach((x,i)=>S.push([wi,x.replace(/\(.*\)$/,''),PRI[(w[4]||'').charCodeAt(i)-97]||'']))});
+ const out=v.w.map(()=>[]);S.forEach(([wi,t,p],k)=>{let r=null;const nx=S[k+1];
+  if(HM[p])r=[...HM[p],p];else if(nx&&nx[0]===wi&&/^āl/.test(t))r=[6,0,'madda_necessary'];else if(nx&&t==='ā‘')r=null;else if(LV.test(t))r=[2,0,'madda_normal'];
+  else if(nx&&/[nm]$/.test(t)){const o=nx[1],m=t.endsWith('m'),c=NS.includes(p);
+   if(m?/^[mb]/.test(o):(IKH.test(o)||/^n/.test(o)||(/^[yw]/.test(o)&&nx[0]!==wi)))r=[2,0,c?p:m?(o[0]==='b'?'ikhafa_shafawi':'ghunnah'):/^n/.test(o)?'ghunnah':/^[yw]/.test(o)?'idgham_ghunnah':'ikhafa']}
+  out[wi].push(r)});
+ // Dua kumpulan titik panjang yang bersebelahan: susun 3 sebaris supaya tidak bertindih
+ const len=r=>r?r[0]+r[1]:0;for(const a of out)a.forEach((r,i)=>{if(len(r)>3&&Math.max(len(a[i-1]),len(a[i+1]))>3)r[3]=1});return v._h=out}
+const dots=r=>r?`<span class="hr${r[3]?' st':''}" style="--c:var(${TV(r[2])})" aria-hidden="true">${'<i></i>'.repeat(r[0])}${'<i class="o"></i>'.repeat(r[1])}</span>`:'';
+// Mad asli biasa tidak diwarnakan oleh data sumber; warnakan pada rumi
+const cl=(p,r)=>p||(r&&/^madda/.test(r[2])?r[2]:'');
+function syl(w,end,hr=[]){if(!w[3])return esc(ez(w[1]));const cs=w[4]||'',parts=w[3].split('|');return parts.map((x,i)=>{const k=cs.charCodeAt(i)-97,p=cl(k>=0&&k<PRI.length?PRI[k]:'',hr[i]),c=p?'t-'+p:'';const m=x.match(/^(.*?)(\(.*\))?$/);const ir=irama(m[1],p,i===parts.length-1?end:'');return `<span class="sy"><span class="${c}">${esc(ez(m[1]))}${m[2]?`<small>${esc(ez(m[2]))}</small>`:''}</span>${dots(hr[i])}<b class="ir ${MK[ir][0]}" title="Nada ${MK[ir][1]}">${esc(ir)}</b></span>`}).map((h,i,a)=>i?(HJ.test(w[1])&&parts[i-1]!=='a'?'<i class="h">-</i>':'<i>-</i>')+h:h).join('')}
 const HJ=/^(alif|lam|meem|sad|ra|kaf|ha|ya|ain|tta|seen|hha|qaf|noon)(-(alif|lam|meem|sad|ra|kaf|ha|ya|ain|tta|seen|hha|qaf|noon))*$/;
 const TL={madda_normal:['--t-mad','panjang 2'],madda_permissible:['--t-madp','panjang 2/4/6'],madda_obligatory_monfasel:['--t-madw','panjang 4-5'],madda_obligatory_mottasel:['--t-madw','panjang 4-5'],madda_necessary:['--t-madn','panjang 6'],ghunnah:['--t-ghn','dengung'],ikhafa:['--t-ikh','samar + dengung'],ikhafa_shafawi:['--t-ikhs','samar + dengung'],idgham_ghunnah:['--t-idg','masuk + dengung'],idgham_wo_ghunnah:['--t-idgw','masuk'],idgham_shafawi:['--t-idgs','masuk'],iqlab:['--t-iql','jadi m + dengung'],qalaqah:['--t-qal','lantun']};
-function fullRumi(v){const n=v.w.length;let notes=[];const line=v.w.map((w,wi)=>{const q=wqf(w[0]);let s,plain;if(!w[3]){plain=ez(w[1]);s=esc(plain)}else{const cs=w[4]||'',hj=HJ.test(w[1]);const parts=w[3].split('|').map((x,i,a)=>[(hj&&i&&a[i-1]!=='a'?' ':'')+x.replace(/\(.*\)$/,''),(()=>{const k=cs.charCodeAt(i)-97;return k>=0&&k<PRI.length?PRI[k]:''})()]);plain=parts.map(x=>ez(x[0])).join('');s=parts.map(([t,p])=>p?`<span class="t-${p}">${esc(ez(t))}</span>`:esc(ez(t))).join('')}
+function fullRumi(v){const HR=har(v);const n=v.w.length;let notes=[];const line=v.w.map((w,wi)=>{const q=wqf(w[0]);let s,plain;if(!w[3]){plain=ez(w[1]);s=esc(plain)}else{const cs=w[4]||'',hj=HJ.test(w[1]);const parts=w[3].split('|').map((x,i,a)=>[(hj&&i&&a[i-1]!=='a'?' ':'')+x.replace(/\(.*\)$/,''),(()=>{const k=cs.charCodeAt(i)-97;return k>=0&&k<PRI.length?PRI[k]:''})()]);plain=parts.map(x=>ez(x[0])).join('');s=`<span class="nb">${parts.map(([t,p],i)=>{const r=HR[wi][i],q=cl(p,r);return q||r?`<span class="hs${q?' t-'+q:''}">${esc(ez(t))}${dots(r)}</span>`:esc(ez(t))}).join('')}</span>`}
  const tn=tnote(w,1);if(tn||q)notes.push(`<span class="nw"><b>${esc(plain)}</b>${tn}${wqa(w[0]).map(q=>`<span class="wq wqf wq-${q[1]}" title="${q[3]}">${q[2]}</span>`).join('')}</span>`);
  if(wi===n-1)notes.push('<span class="nw"><span class="wq wqf wq-end" title="Hujung ayat: berhenti dan ambil nafas">berhenti (hujung ayat)</span></span>');
  return s}).join(' ');return `<span class="frl">${line}</span><span class="frn">${notes.join('')}</span>`}
 function tnote(w,bare){const cs=w[4]||'',seen=new Set;let o='';for(const ch of cs){const k=ch.charCodeAt(0)-97,p=k>=0&&k<PRI.length?PRI[k]:'',L=TL[p];if(!L||seen.has(L[1]))continue;seen.add(L[1]);o+=`<span style="--c:var(${L[0]})">${L[1]}</span>`}return o?(bare?o:`<span class="tn">${o}</span>`):''}
-function wordsHTML(v){const n=v.w.length;return v.w.map((w,i)=>`<div class="w${wqk(w[0])}"${rules(w).length||wqa(w[0]).length?` data-i="${i}" role="button" tabindex="0" aria-haspopup="dialog"`:''}><span class="a" lang="ar">${taj(w[0])}</span><span class="r${wqc(w[0])}">${syl(w,i===n-1?'v':PS.test(w[0])?'q':'')}${wqr(w[0])}</span>${tnote(w)}<span class="m">${esc(w[2])}</span></div>${wq(w[0])}`).join('')}
-function rules(w){const r=[];const add=p=>{if(TJ[p]&&!r.includes(p))r.push(p)};for(const m of String(w[0]).matchAll(/<rule class=([\w-]+)>/g))add(m[1]);for(const ch of w[4]||''){const p=PRI[ch.charCodeAt(0)-97];if(p)add(p)}
+function wordsHTML(v){const HR=har(v);const n=v.w.length;return v.w.map((w,i)=>`<div class="w${wqk(w[0])}"${rules(w,HR[i]).length||wqa(w[0]).length?` data-i="${i}" role="button" tabindex="0" aria-haspopup="dialog"`:''}><span class="a" lang="ar">${taj(w[0])}</span><span class="r${wqc(w[0])}">${syl(w,i===n-1?'v':PS.test(w[0])?'q':'',HR[i])}${wqr(w[0])}</span>${tnote(w)}<span class="m">${esc(w[2])}</span></div>${wq(w[0])}`).join('')}
+function rules(w,hr){const r=[];const add=p=>{if(TJ[p]&&!r.includes(p))r.push(p)};for(const m of String(w[0]).matchAll(/<rule class=([\w-]+)>/g))add(m[1]);for(const ch of w[4]||''){const p=PRI[ch.charCodeAt(0)-97];if(p)add(p)}for(const x of hr||[])if(x)add(x[2]);
  const g=['ham_wasl','laam_shamsiyah','slnt'];return r.filter(x=>!g.includes(x)).concat(r.filter(x=>g.includes(x)))}
 const XR=['ikhafa','ikhafa_shafawi','idgham_ghunnah','idgham_wo_ghunnah','idgham_shafawi','iqlab','madda_obligatory_monfasel','idgham_mutajanisayn','idgham_mutaqaribayn'];
 const TV=p=>(LG.find(l=>l[0]===p)||[])[1]||(p==='madda_obligatory_mottasel'?'--t-madw':'--t-grey');
-const rumiW=w=>w[3]?w[3].split('|').map((x,i)=>{const p=PRI[(w[4]||'').charCodeAt(i)-97];return `<span class="${p?'t-'+p:''}">${esc(ez(x.replace(/\(.*\)$/,'')))}</span>`}).join(HJ.test(w[1])?' ':''):esc(ez(w[1]));
+const rumiW=(w,hr=[])=>w[3]?w[3].split('|').map((x,i)=>{const p=cl(PRI[(w[4]||'').charCodeAt(i)-97],hr[i]);return `<span class="hs${p?' t-'+p:''}">${esc(ez(x.replace(/\(.*\)$/,'')))}${dots(hr[i])}</span>`}).map((h,i,a)=>i&&HJ.test(w[1])&&w[3].split('|')[i-1]!=='a'?' '+h:h).join(''):esc(ez(w[1]));
 // Hukum yang merentas dua perkataan: cari pasangannya
 function pair(W,i,p){if(!XR.includes(p))return null;const a=W[i][0],pv=W[i-1],nx=W[i+1],own=a.includes(`<rule class=${p}>`);
  const ends=s=>new RegExp(`<rule class=${p}>[^<]*</rule>(<rule class=slnt>[^<]*</rule>)?[^<\\u0621-\\u064A]*$`).test(s),starts=s=>s.startsWith(`<rule class=${p}>`);
  if(p==='madda_obligatory_monfasel')return nx&&ends(a)?[i,i+1]:null;
  if(nx&&(!own||(ends(a)&&(starts(nx[0])||/^idgham_muta/.test(p)))))return [i,i+1];
  if(pv&&starts(a)&&ends(pv[0]))return [i-1,i];return null}
-function cardHTML(W,i){const w=W[i];
- const R=rules(w).map(p=>{const t=TJ[p],q=pair(W,i,p),stop=q&&(wqa(W[q[0]][0]).length>0),e=t[4];
+function cardHTML(v,i){const W=v.w,w=W[i],hr=har(v)[i];
+ const R=rules(w,hr).map(p=>{const t=TJ[p],q=pair(W,i,p),stop=q&&(wqa(W[q[0]][0]).length>0),e=t[4];
   return `<section class="tjr" style="--c:var(${TV(p)})"><h4>${t[0]}</h4><dl><dt>Sebab</dt><dd>${t[2]}${q?`<span class="tjp">Di sini: <span class="a" lang="ar">${taj(W[q[0]][0])} ${taj(W[q[1]][0])}</span></span>`:''}</dd><dt>Cara sebut</dt><dd>${t[3]}${stop?' Ini hanya jika anda terus membaca. Jika berhenti pada tanda waqaf, hukum pertemuan ini tidak berlaku.':''}</dd><dt>Contoh</dt><dd><span class="a" lang="ar">${taj(e[0])}</span> <b>${esc(ez(e[1]))}</b> <small>(${e[2]}:${e[3]})</small></dd></dl></section>`}).join('');
  const Q=wqa(w[0]).map(q=>`<section class="tjr tjw"><h4><span class="wq wq-${q[1]}">${q[2]}</span> ${q[3].split(':')[0]}</h4><p>${WG[q[1]]}</p></section>`).join('');
- return `<button class="tjx" type="button" aria-label="Tutup">✕</button><div class="tjh"><span class="a" lang="ar">${taj(w[0])}</span><b>${rumiW(w)}</b><span class="m">${esc(w[2])}</span></div>${Q}${R}`}
+ return `<button class="tjx" type="button" aria-label="Tutup">✕</button><div class="tjh"><span class="a" lang="ar">${taj(w[0])}</span><b>${rumiW(w,hr)}</b><span class="m">${esc(w[2])}</span></div>${Q}${R}`}
 let SEL=null;
 function cardClose(){$('#tjk').hidden=true;if(SEL)SEL.classList.remove('sel');SEL=null}
-function cardOpen(el){if(el===SEL)return cardClose();cardClose();const v=el.closest('.v'),W=v.id?cS.v[+v.id.split('-')[1]-1].w:B;SEL=el;el.classList.add('sel');const k=$('#tjk');k.innerHTML=cardHTML(W,+el.dataset.i);k.hidden=false;k.scrollTop=0;
+function cardOpen(el){if(el===SEL)return cardClose();cardClose();const v=el.closest('.v'),W=v.id?cS.v[+v.id.split('-')[1]-1]:{n:1,w:B};SEL=el;el.classList.add('sel');const k=$('#tjk');k.innerHTML=cardHTML(W,+el.dataset.i);k.hidden=false;k.scrollTop=0;
  const d=el.getBoundingClientRect().bottom-k.getBoundingClientRect().top+12;if(d>0)scrollBy({top:d,behavior:'smooth'})}
 const TH=[['rain',/hujan|menurunkan air|air dari langit/],['star',/bintang|malam|bulan\b/],['light',/cahaya|matahari|siang|terang/],['sea',/laut|sungai|kapal|ombak|bahtera/],['garden',/syurga|taman|kebun|tumbuh|tanaman|buah|pohon|biji/],['wind',/angin|ribut/],['fire',/neraka|\bapi\b/],['mount',/gunung|bumi/],['sky',/langit|awan/]];
 const SV=(bg,body)=>`<svg class="scn" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="${bg}"/>${body}</svg>`;
@@ -511,7 +538,7 @@ function jump(n){if(n)requestAnimationFrame(()=>goV(document.getElementById(`v${
 function load(c){return cache[c]||(cache[c]=Promise.all([fetch(`s/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(`r/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null),fetch(`d/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,k,t])=>{d.ik=k;d.dt=t;return d}).catch(e=>{delete cache[c];throw e}))}
 $('#su').onchange=()=>{location.hash=slug(C[$('#su').value-1])};
 $('#go').onchange=()=>{const n=+$('#go').value;if(cur&&n>=1&&n<=C[cur-1].count)goV(document.getElementById(`v${cur}-${n}`))};
-const opts=[['oZ',''],['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW'],['oF','noF'],['oS','noS'],['oK','noK'],['oD','noD'],['oQ','noQ']];
+const opts=[['oZ',''],['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW'],['oF','noF'],['oS','noS'],['oK','noK'],['oD','noD'],['oQ','noQ'],['oH','noH']];
 let saved={};try{saved=JSON.parse(localStorage.getItem('qwbw')||'{}')}catch(e){}
 // Mod fokus: Arab, rumi dan warna sentiasa hidup; bahagian lain disembunyikan oleh CSS
 const FX0=['oR','oC','oW','oT'],FXD=['oR','oC','oW','oT','oM','oF','oK','oD','oQ'],APS=[];FOK=saved.oX===true;
