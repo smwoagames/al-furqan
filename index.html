@@ -285,7 +285,7 @@ body .ws .w.now{background:color-mix(in srgb,var(--hl) 50%,transparent);box-shad
 .tw,#tlb,.tlr{display:none}
 body.tulis .tw{display:block;color:var(--ink);font-weight:600;font-size:14px}body.tulis .iknote:not(.tw){display:none}
 body.tulis .w{position:relative;max-width:none}body.tulis .w .a,body.tulis.fokus .w .a{font-size:clamp(48px,9vw,92px);padding-inline:.12em;opacity:.3;transition:none}
-body.tulis.noG .w .a{opacity:0}body.tulis .w .r{font-size:19px}body.tulis .w .m{font-size:16px}#tlb .tlz{display:flex;align-items:center;gap:8px;padding:2px 6px 4px 14px;font-size:14px;font-weight:700}.tlz input{flex:1;height:44px;margin:0;accent-color:var(--acc);touch-action:none}.tlz button{flex:none;width:44px;height:44px;border:1px solid var(--edge);border-radius:50%;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1));font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation}#tlb #tlP{flex:none;width:72px;height:44px;stroke:var(--ink)}body.tulis main{padding-bottom:180px}
+body.tulis.noG .w .a{opacity:0}body.tulis .w .r{font-size:19px}body.tulis .w .m{font-size:16px}body #tlb{background:light-dark(rgba(255,255,255,.88),rgba(18,26,24,.9))}#tlb .tlz{display:flex;align-items:center;gap:8px;padding:2px 6px 4px 14px;font-size:14px;font-weight:700}.tlz input{flex:1;height:44px;margin:0;accent-color:var(--acc);touch-action:none}.tlz button{flex:none;width:44px;height:44px;border:1px solid var(--edge);border-radius:50%;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1));font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation}#tlb #tlP{flex:none;width:72px;height:44px;stroke:var(--ink)}body.tulis main{padding-bottom:180px}
 body.jariT canvas.tl{touch-action:auto}
 canvas.tl{position:absolute;left:0;top:0;z-index:1;touch-action:none;cursor:crosshair;border-radius:14px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body.tulis .ws{-webkit-user-select:none;user-select:none}
@@ -302,7 +302,7 @@ body.fokus .vf{background:none;border:0;padding:0 8px;margin-top:4px}body.fokus 
 <button id="bmGo" class="nv" type="button" aria-expanded="false"><span class="g">🔖</span>Penanda</button>
 <button id="opGo" class="nv" type="button" aria-expanded="false" aria-controls="opts"><span class="g">◐</span>Paparan</button>
 </div></nav>
-<div id="tlb" class="bar gl" role="toolbar" aria-label="Alat menulis"><div class="tlz"><label for="tlZ">Garisan</label><button type="button" data-z="-10" aria-label="Nipiskan garisan">−</button><input id="tlZ" type="range" min="20" max="200" step="5"><button type="button" data-z="10" aria-label="Tebalkan garisan">+</button><svg id="tlP" viewBox="0 0 72 44" aria-hidden="true"><path d="M22 22h28"/></svg></div><div class="wrap">
+<div id="tlb" class="bar gl" role="toolbar" aria-label="Alat menulis"><div class="tlz"><label for="tlZ">Garisan</label><button type="button" data-z="-5" aria-label="Nipiskan garisan">−</button><input id="tlZ" type="range" min="0" max="100" step="1"><button type="button" data-z="5" aria-label="Tebalkan garisan">+</button><svg id="tlP" viewBox="0 0 72 44" aria-hidden="true"><path d="M22 22h28"/></svg></div><div class="wrap">
 <button class="nv" type="button" data-t="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3"/></svg>Ikut huruf</button>
 <button class="nv" type="button" data-t="f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c4-10 7-10 7-4s3 5 5 0 4-5 6-3"/></svg>Bebas</button>
 <button class="nv" type="button" data-t="e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20h11 M4 14l9-9 6 6-9 9H8z M9 10l5 5"/></svg>Padam</button>
@@ -720,7 +720,9 @@ const tRO=new ResizeObserver(es=>{if(TON&&!TC)for(const e of es)if(e.target.isCo
 function tulisInit(){tIO.disconnect();tRO.disconnect();TU=[];TC=null;if(TON)document.fonts.ready.then(()=>{tIO.disconnect();if(TON)document.querySelectorAll('#mn section.v').forEach(v=>tIO.observe(v))});tUI()}
 function tRedo(){if(TON)document.querySelectorAll('.v:has(.tl)').forEach(tBuild)}
 // Contoh garisan di hujung bar menunjukkan ketebalan sebenar pada saiz huruf semasa
-function tTebal(v){if(v!=null){TZ[TT]=Math.max(20,Math.min(200,v));SS('qtebal',TZ)}const q=TZ[TT],i=$('#tlZ');i.value=q;i.setAttribute('aria-valuetext',q+' peratus');const fs=Math.max(48,Math.min(92,innerWidth*.09));$('#tlP path').style.strokeWidth=Math.min(42,fs*(TT==='f'?.13:TT==='e'?.4:.42)*q/100)}
+// Pelaras 0-100 mengikut skala nisbah (5% hingga 300%), supaya bahagian halus mudah dikawal
+const zT=()=>Math.round(Math.log(TZ[TT]/5)/Math.log(60)*100);
+function tTebal(v){if(v!=null){TZ[TT]=Math.round(5*60**(Math.max(0,Math.min(100,v))/100)*10)/10;SS('qtebal',TZ)}const q=TZ[TT],i=$('#tlZ');i.value=zT();i.setAttribute('aria-valuetext',Math.round(q)+' peratus');const fs=Math.max(48,Math.min(92,innerWidth*.09));$('#tlP path').style.strokeWidth=Math.min(42,fs*(TT==='f'?.13:TT==='e'?.4:.42)*q/100)}
 $('#tlZ').oninput=e=>tTebal(+e.target.value);
 function tUI(){tTebal();document.querySelectorAll('#tlb [data-t]').forEach(b=>{const on=b.dataset.t===TT;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#tlU').disabled=!TU.length;$('#tlG').classList.toggle('on',TG);$('#tlG').setAttribute('aria-pressed',TG)}
 function tulis(on){let at=null;for(const el of document.querySelectorAll('#mn section.v[id]'))if(el.getBoundingClientRect().bottom>16){at=scrollY>200?el:null;break}
@@ -745,7 +747,7 @@ $('#mn').addEventListener('touchstart',e=>{if(TC||(e.target.matches('canvas.tl')
 addEventListener('touchmove',e=>{if(TC&&e.cancelable)e.preventDefault()},{passive:false});
 $('#mn').addEventListener('click',e=>{if(e.target.matches('canvas.tl')){e.stopImmediatePropagation();return}
   const b=e.target.closest('.tlr button');if(b){const v=b.closest('.v'),k=tKey(v);TU.push(Object.entries(TK[k]||{}).map(([i,l])=>[k,+i,l]));delete TK[k];tSave();tBuild(v);tUI()}},true);
-$('#tlb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z){tTebal(TZ[TT]+ +b.dataset.z);return}if(b.dataset.t)TT=b.dataset.t;
+$('#tlb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z){tTebal(zT()+ +b.dataset.z);return}if(b.dataset.t)TT=b.dataset.t;
   else if(b.id==='tlU'){const op=TU.pop();if(op){op.forEach(([k,i,l])=>tSet(k,i,l));tSave();document.querySelectorAll('.v:has(.tl)').forEach(v=>{if(op.some(x=>x[0]===tKey(v)))tBuild(v)})}}
   else if(b.id==='tlG'){TG=!TG;document.body.classList.toggle('noG',!TG)}else if(b.id==='tlJ')tJari(!tJ);else if(b.id==='tlX'){tulis(false);return}tUI()};
 new MutationObserver(()=>requestAnimationFrame(tRedo)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',tRedo);$('#oC').addEventListener('change',tRedo);
