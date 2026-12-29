@@ -281,6 +281,8 @@ body .ws .pl.on{background:var(--acc);color:light-dark(#fff,#06221a);border-colo
 .pl+.w{border-inline-start:0}
 body .ws .w.now{background:color-mix(in srgb,var(--hl) 50%,transparent);box-shadow:inset 0 0 0 3px var(--ink);border-radius:14px}
 .frl .nb.now{background:color-mix(in srgb,var(--hl) 60%,transparent);border-radius:6px;box-shadow:0 0 0 2px color-mix(in srgb,var(--hl) 60%,transparent)}
+body:not(.noP) .ws .sy,body:not(.noP) .ws .a{cursor:pointer;-webkit-tap-highlight-color:transparent}body:not(.noP) .ws .sy::after{content:"";position:absolute;inset:-7px -3px -9px}
+.ws .sy.now{border-radius:6px;background:color-mix(in srgb,var(--acc2) 55%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc2) 55%,transparent)}.ws .sy.ld{animation:tw .6s ease-in-out infinite alternate}
 .plm{margin:8px 6px 0;font-size:14px;font-weight:600;color:light-dark(#b91c1c,#ff9c9c)}
 .tw,#tlb,.tlr{display:none}
 body.tulis .tw{display:block;color:var(--ink);font-weight:600;font-size:14px}body.tulis .iknote:not(.tw){display:none}
@@ -333,6 +335,7 @@ body.fokus .vf{background:none;border:0;padding:0 8px;margin-top:4px}body.fokus 
 <label class="tg"><input type="checkbox" id="oC" checked>Tajwid</label>
 <label class="tg"><input type="checkbox" id="oW" checked>Waqaf</label>
 <label class="tg"><input type="checkbox" id="oH" checked>Titik harakat</label>
+<label class="tg"><input type="checkbox" id="oP" checked>Bunyi bila diketik</label>
 <label class="tg" hidden><input type="checkbox" id="oA" checked>Animasi</label>
 <details id="lgd"><summary>Petunjuk warna tajwid dan tanda waqaf</summary><p class="lgh">Titik di bawah rumi</p><p class="hrn">Satu titik ialah satu harakat. Titik kosong bermaksud boleh dipanjangkan lagi.</p><div class="hrx" id="hrx"></div><p class="lgh">Warna tajwid</p><div class="lg" id="lg"></div></details>
 <p class="src">Sumber teks, tajwid dan makna: <a href="https://quran.com">Quran.com</a>. Terjemahan: Abdullah Muhammad Basmeih. Audio bacaan distrim daripada Quran.com dan perlukan internet.</p>
@@ -552,9 +555,9 @@ function scene(){return ''}
 let first=true,FOK=false;const TOK=Math.min(screen.width,screen.height)>=700;let TON=false;const tulT=()=>TON?'✕ Tamat mod tulis':'✎ Mod tulis';const fokT=()=>FOK?'✕ Tamat mod fokus':'◎ Mod fokus bacaan';
 const TLR='<div class="tlr"><span></span><i></i><button class="pb" type="button" hidden>Tulis semula</button></div>';
 function render(c,s,n){
- cur=c;cS=s;cardClose();auStop();const m=C[c-1];
+ cur=c;cS=s;cardClose();auStop();sStop();const m=C[c-1];
  $('#su').value=c;$('#go').max=m.count;$('#go').value='';
- $('#sh').innerHTML=`<div class="ar" lang="ar">سورة ${esc(m.ar)}</div><div class="meta">Surah ${esc(m.name)} · ${esc(m.tr)} · ${m.count} ayat · ${m.place==='makkah'?'Makkiyah':'Madaniyyah'}</div><button class="pb" id="fkb" type="button" aria-pressed="${FOK}">${fokT()}</button> ${TOK?`<button class="pb" id="tlb0" type="button" aria-pressed="${TON}">${tulT()}</button>`:''}<p class="iknote tw">Tulis di atas huruf pudar dengan Apple Pencil atau jari. Bila Pencil digunakan, jari hanya menatal halaman.</p><p class="iknote tjn">Ketik perkataan berwarna atau lencana waqaf untuk lihat hukum dan cara sebutnya.</p>${s.ik?'<p class="iknote">Iktibar dan tadabbur ialah renungan ringkas untuk diri, bukan tafsir penuh atau fatwa. Kisah di sebalik ayat diringkaskan daripada riwayat yang masyhur dalam kitab tafsir. Untuk huraian, rujuk kitab tafsir muktabar dan guru.</p>':''}`;
+ $('#sh').innerHTML=`<div class="ar" lang="ar">سورة ${esc(m.ar)}</div><div class="meta">Surah ${esc(m.name)} · ${esc(m.tr)} · ${m.count} ayat · ${m.place==='makkah'?'Makkiyah':'Madaniyyah'}</div><button class="pb" id="fkb" type="button" aria-pressed="${FOK}">${fokT()}</button> ${TOK?`<button class="pb" id="tlb0" type="button" aria-pressed="${TON}">${tulT()}</button>`:''}<p class="iknote tw">Tulis di atas huruf pudar dengan Apple Pencil atau jari. Bila Pencil digunakan, jari hanya menatal halaman.</p><p class="iknote tjn">Ketik suku kata rumi untuk dengar bunyinya, atau tulisan Arab untuk dengar satu perkataan. Ketik perkataan berwarna atau lencana waqaf untuk lihat hukum dan cara sebutnya.</p>${s.ik?'<p class="iknote">Iktibar dan tadabbur ialah renungan ringkas untuk diri, bukan tafsir penuh atau fatwa. Kisah di sebalik ayat diringkaskan daripada riwayat yang masyhur dalam kitab tafsir. Untuk huraian, rujuk kitab tafsir muktabar dan guru.</p>':''}`;
  let h='';
  if(m.bism)h+=`<section class="v bism"><div class="ws">${plBtn(1,1,'Dengar bismillah')}${wordsHTML({n:1,w:B})}</div>${TLR}</section>`;
  h+=s.v.map(v=>`<section class="v" id="v${c}-${v.n}">${scene(v,c)}<div class="ws">${plBtn(c,v.n,'Dengar ayat '+v.n)}${wordsHTML(v)}<span class="num" aria-label="Ayat ${v.n}">${v.n}</span><span class="wq wq-end vend" title="Hujung ayat: berhenti dan ambil nafas">berhenti (hujung ayat)</span></div>${TLR}<div class="fr">${fullRumi(v)}</div><div class="vf"><p><span class="tx">${esc(v.t)}</span> <span class="k">(${c}:${v.n})</span><button class="bmk${isBm(c,v.n)?' on':''}" type="button" data-n="${v.n}" aria-label="Tanda ayat ${v.n}">🔖 ${isBm(c,v.n)?'Ditanda':'Tanda'}</button></p></div>${s.ik&&s.ik[v.n]?`<div class="ik"><b>Iktibar untuk diri</b><p>${esc(s.ik[v.n])}</p></div>`:''}${s.dt&&s.dt[v.n]&&s.dt[v.n].t?`<div class="td"><b>Tadabbur</b><p>${esc(s.dt[v.n].t)}</p></div>`:''}${s.dt&&s.dt[v.n]&&s.dt[v.n].k?`<div class="ks"><b>Kisah di sebalik ayat</b><p>${esc(s.dt[v.n].k)}</p></div>`:''}</section>`).join('');
@@ -566,7 +569,7 @@ function jump(n){if(n)requestAnimationFrame(()=>goV(document.getElementById(`v${
 function load(c){return cache[c]||(cache[c]=Promise.all([fetch(`s/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(`r/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null),fetch(`d/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,k,t])=>{d.ik=k;d.dt=t;return d}).catch(e=>{delete cache[c];throw e}))}
 $('#su').onchange=()=>{location.hash=slug(C[$('#su').value-1])};
 $('#go').onchange=()=>{const n=+$('#go').value;if(cur&&n>=1&&n<=C[cur-1].count)goV(document.getElementById(`v${cur}-${n}`))};
-const opts=[['oZ',''],['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW'],['oF','noF'],['oS','noS'],['oK','noK'],['oD','noD'],['oQ','noQ'],['oH','noH']];
+const opts=[['oZ',''],['oR','noR'],['oM','noM'],['oT','noT'],['oC','noC'],['oW','noW'],['oA','noA'],['oL','rtlW'],['oF','noF'],['oS','noS'],['oK','noK'],['oD','noD'],['oQ','noQ'],['oH','noH'],['oP','noP']];
 let saved={};try{saved=JSON.parse(localStorage.getItem('qwbw')||'{}')}catch(e){}
 // Mod fokus: Arab, rumi dan warna sentiasa hidup; bahagian lain disembunyikan oleh CSS
 const FX0=['oR','oC','oW','oT'],FXD=['oR','oC','oW','oT','oM','oF','oK','oD','oQ'],APS=[];FOK=saved.oX===true;
@@ -627,22 +630,45 @@ addEventListener('keydown',e=>{if($('#cine').hidden)return;if(e.key==='Escape')c
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let BM=LS('qbm',[]),LAST=LS('qlast',null);
 const QR=[[7,'Mishary Alafasy','Alafasy/mp3/'],[9,'Al-Minshawi','Minshawi/Murattal/mp3/'],[3,'As-Sudais','Sudais/mp3/'],[2,'Abdul Basit','AbdulBaset/Murattal/mp3/']];
-let QA=QR.find(q=>q[0]===LS('qqari',7))||QR[0],PL=null;const AU=new Audio(),TM={};AU.preload='none';
+let QA=QR.find(q=>q[0]===LS('qqari',7))||QR[0],PL=null;const AU=new Audio();AU.preload='none';
 function plBtn(c,n,l){return `<button class="pl" type="button" data-c="${c}" data-n="${n}" data-l="${l}" aria-label="${l}"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>`}
 function auUI(on){PL.b.classList.toggle('on',on);PL.b.setAttribute('aria-label',on?'Jeda bacaan':PL.b.dataset.l)}
 function auMark(from,to){for(const L of PL.els)L.forEach((el,i)=>el.classList.toggle('now',i>=from&&i<=to))}
-function auStop(){if(!PL)return;const p=PL;cancelAnimationFrame(p.f);auMark(-1,-2);p.b.classList.remove('ld');auUI(false);PL=null;AU.pause()}
-function auFail(){const s=PL.s;auStop();if(!s.querySelector('.plm'))s.querySelector('.ws').insertAdjacentHTML('afterend','<p class="plm" role="status">Audio tidak dapat dimainkan. Semak sambungan internet, kemudian cuba lagi.</p>')}
+// Bunyi satu suku kata atau satu perkataan: potongan daripada bacaan ayat. Masa suku kata dalam b/<qari>/<surah>.json
+let AC=null,SP=null;const SB=new Map(),SJ={};
+const sjson=u=>SJ[u]||(SJ[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete SJ[u];throw e}));
+function sTimes(x){if(!x)return null;let t=0;const o=[];for(const y of x){if(y<0)t-=y;else if(y)o.push([t,t+=y]);else o.push(o[o.length-1])}return o}
+function sBuf(u){let b=SB.get(u);if(!b){b=fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(d=>new Promise((ok,no)=>AC.decodeAudioData(d,ok,no)));b.catch(()=>SB.delete(u));SB.set(u,b);if(SB.size>4)SB.delete(SB.keys().next().value)}return b}
+function sStop(){if(!SP)return;const p=SP;SP=null;if(p.src){p.src.onended=null;try{p.src.stop()}catch(e){}}p.els.forEach(e=>e.classList.remove('now','ld'))}
+async function sPlay(el){const s=el.closest('.v'),b=s.querySelector('.pl'),c=+b.dataset.c,n=+b.dataset.n,W=el.closest('.w'),sy=[...s.querySelectorAll('.ws .sy')],whole=!el.matches('.sy'),wi=[...s.querySelectorAll('.ws .w')].indexOf(W);
+ auStop();sStop();const m=s.querySelector('.plm');if(m)m.remove();
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
+ const p=SP={src:null,els:[el]};el.classList.add('ld');const url=auUrl(c,n),k=QA[0]+'/'+c+'.json';
+ try{const [buf,B1,A1]=await Promise.all([sBuf(url),sjson('b/'+k).catch(()=>[]),sjson('a/'+k).catch(()=>[])]);if(SP!==p)return;
+  const T=sTimes(B1[n-1]),end=buf.duration*100;let a,z,els;
+  if(T&&T.length===sy.length){const i=whole?sy.findIndex(e=>W.contains(e)):sy.indexOf(el),j=whole?i+W.querySelectorAll('.sy').length-1:i;[a,z]=[T[i][0],T[j][1]];els=whole?[W]:sy.filter((e,q)=>T[q]===T[i])}
+  else if(A1[n-1]){let t=0;const S=A1[n-1].map(y=>t+=y);a=S[wi];z=S.find(y=>y>a)??end;els=[W]} // tiada masa suku kata: mainkan satu perkataan
+  else{sStop();auPlay(b);return}
+  sStop();const q=SP={src:AC.createBufferSource(),els},g=AC.createGain(),t0=AC.currentTime+.01,o=Math.max(0,a/100-.01),d=Math.min(end,z+2)/100-o;
+  q.src.buffer=buf;q.src.connect(g).connect(AC.destination);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(1,t0+.012);g.gain.setValueAtTime(1,t0+d-.025);g.gain.linearRampToValueAtTime(0,t0+d);
+  els.forEach(e=>e.classList.add('now'));q.src.onended=()=>{if(SP===q)sStop()};q.src.start(t0,o,d)}
+ catch(e){if(SP===p){sStop();auMsg(s)}}}
+const auUrl=(c,n)=>'https://verses.quran.com/'+QA[2]+String(c).padStart(3,'0')+String(n).padStart(3,'0')+'.mp3';
+function auStop(){if(!PL)return;const p=PL;cancelAnimationFrame(p.f);auMark(-1,-2);p.sy.forEach(e=>e.classList.remove('now'));p.b.classList.remove('ld');auUI(false);PL=null;AU.pause()}
+function auFail(){const s=PL.s;auStop();auMsg(s)}
+function auMsg(s){if(!s.querySelector('.plm'))s.querySelector('.ws').insertAdjacentHTML('afterend','<p class="plm" role="status">Audio tidak dapat dimainkan. Semak sambungan internet, kemudian cuba lagi.</p>')}
 function auTick(){if(!PL)return;const T=PL.t;if(T){const now=AU.currentTime*100;let to=-1;while(to+1<T.length&&T[to+1]<=now)to++;
   if(to!==PL.at){PL.at=to;let a=to;while(a>0&&T[a-1]===T[to])a--;auMark(a,to);const el=PL.els[0][a];
    if(el&&PL.fol){const r=el.getBoundingClientRect();if(r.top<8||r.bottom>innerHeight-96)scrollBy({top:r.top-innerHeight*.3,behavior:'smooth'})}}}
+ if(PL.st){const now=AU.currentTime*100;let i=-1;while(i+1<PL.st.length&&PL.st[i+1][0]<=now)i++;if(i!==PL.si){PL.si=i;PL.sy.forEach((e,j)=>e.classList.toggle('now',i>=0&&PL.st[j]===PL.st[i]))}}
  if(!AU.paused)PL.f=requestAnimationFrame(auTick)}
 function auPlay(b){if(PL&&PL.b===b){if(AU.paused)AU.play().catch(auErr(PL));else AU.pause();return}
- auStop();const c=+b.dataset.c,n=+b.dataset.n,s=b.closest('.v'),z=x=>String(x).padStart(3,'0'),k=QA[0]+'/'+c;const m=s.querySelector('.plm');if(m)m.remove();
- const p=PL={b,s,t:null,at:-1,f:0,fol:true,els:[[...s.querySelectorAll('.ws .w')],[...s.querySelectorAll('.frl .nb')]]};b.classList.add('ld');
- AU.src='https://verses.quran.com/'+QA[2]+z(c)+z(n)+'.mp3';AU.play().catch(auErr(p));
+ auStop();sStop();const c=+b.dataset.c,n=+b.dataset.n,s=b.closest('.v'),k=QA[0]+'/'+c;const m=s.querySelector('.plm');if(m)m.remove();
+ const p=PL={b,s,st:null,si:-1,sy:[...s.querySelectorAll('.ws .sy')],t:null,at:-1,f:0,fol:true,els:[[...s.querySelectorAll('.ws .w')],[...s.querySelectorAll('.frl .nb')]]};b.classList.add('ld');
+ AU.src=auUrl(c,n);AU.play().catch(auErr(p));
  // Tanpa data masa, audio tetap dimainkan tanpa serlahan
- (TM[k]||(TM[k]=fetch('a/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))).then(d=>{const x=d[n-1];if(x){let t=0;p.t=x.map(y=>t+=y)}}).catch(()=>{delete TM[k]})}
+ sjson('a/'+k+'.json').then(d=>{const x=d[n-1];if(x){let t=0;p.t=x.map(y=>t+=y)}}).catch(()=>{});sjson('b/'+k+'.json').then(d=>{const T=sTimes(d[n-1]);if(T&&T.length===p.sy.length)p.st=T}).catch(()=>{})}
 const auErr=p=>e=>{if(PL===p&&e.name!=='AbortError')auFail()};
 function isBm(c,n){return BM.some(b=>b.c===c&&b.n===n)}
 function vlink(c,n){return '#'+slug(C[c-1])+(n>1?'-'+n:'')}
@@ -661,7 +687,8 @@ $('nav.bar').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#suGo').onclick=()=>{const p=$('#sp');p.hidden=!p.hidden;$('#suGo').setAttribute('aria-expanded',!p.hidden);if(!p.hidden){$('#sq').value='';suList();const c=$('#sl .cur');if(c)c.scrollIntoView({block:'center'})}};
 $('#sq').oninput=suList;
 $('#sl').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;const m=C[b.dataset.c-1];$('#sp').hidden=true;closeP(null);if(+b.dataset.c===cur)scrollTo({top:0,behavior:'smooth'});else location.hash=slug(m)};
-$('#mn').addEventListener('click',e=>{let w=e.target.closest('.w[data-i]');const q=e.target.closest('.ws .wq:not(.vend)');if(!w&&q){let p=q.previousElementSibling;while(p&&!p.matches('.w'))p=p.previousElementSibling;w=p}if(w&&w.dataset.i)cardOpen(w)});
+$('#mn').addEventListener('click',e=>{if(document.body.classList.contains('noP')||e.target.matches('canvas'))return;const x=e.target.closest('.ws .sy')||e.target.closest('.ws .a');if(x)sPlay(x)});
+$('#mn').addEventListener('click',e=>{if(!document.body.classList.contains('noP')&&e.target.closest('.ws .sy'))return;let w=e.target.closest('.w[data-i]');const q=e.target.closest('.ws .wq:not(.vend)');if(!w&&q){let p=q.previousElementSibling;while(p&&!p.matches('.w'))p=p.previousElementSibling;w=p}if(w&&w.dataset.i)cardOpen(w)});
 $('#mn').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.w[data-i]')){e.preventDefault();cardOpen(e.target)}});
 $('#tjk').onclick=e=>{if(e.target.closest('.tjx')){const s=SEL;cardClose();if(s)s.focus({preventScroll:true})}};
 document.addEventListener('click',e=>{if(!e.target.closest('.sheet,.w[data-i],.ws .wq'))cardClose()});
@@ -690,7 +717,7 @@ AU.onended=()=>auStop();
 AU.onerror=()=>{if(PL)auFail()};
 $('#mn').addEventListener('click',e=>{const b=e.target.closest('.pl');if(b)auPlay(b)});
 for(const ev of ['touchmove','wheel'])addEventListener(ev,()=>{if(PL)PL.fol=false},{passive:true});
-{const o=$('#oQr');o.innerHTML=QR.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('');o.value=QA[0];o.onchange=()=>{auStop();QA=QR.find(q=>q[0]===+o.value);SS('qqari',QA[0])}}
+{const o=$('#oQr');o.innerHTML=QR.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('');o.value=QA[0];o.onchange=()=>{auStop();sStop();QA=QR.find(q=>q[0]===+o.value);SS('qqari',QA[0])}}
 // Mod tulis: dakwat dilukis pada kanvas di atas setiap perkataan. "Ikut huruf" mendedahkan huruf berwarna, "Bebas" ialah tulisan tangan.
 // Titik disimpan dalam 1/100 em dari tepi kanan teks dan garis dasar, jadi kekal tepat pada semua saiz skrin. {t:'*'} = perkataan siap.
 let TZ=Object.assign({k:100,f:100,e:100},LS('qtebal',{}));let TK=LS('qtulis',{}),TT='k',TG=true,TU=[],TC=null;const TW=new WeakMap(),tcv=()=>document.createElement('canvas'),tF=tcv(),tS=[tcv(),tcv()].map(c=>c.getContext('2d',{willReadFrequently:true}));
@@ -726,7 +753,7 @@ function tTebal(v){if(v!=null){TZ[TT]=Math.round(5*60**(Math.max(0,Math.min(100,
 $('#tlZ').oninput=e=>tTebal(+e.target.value);
 function tUI(){tTebal();document.querySelectorAll('#tlb [data-t]').forEach(b=>{const on=b.dataset.t===TT;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#tlU').disabled=!TU.length;$('#tlG').classList.toggle('on',TG);$('#tlG').setAttribute('aria-pressed',TG)}
 function tulis(on){let at=null;for(const el of document.querySelectorAll('#mn section.v[id]'))if(el.getBoundingClientRect().bottom>16){at=scrollY>200?el:null;break}
-  TON=on;auStop();cardClose();closeP(null);document.querySelectorAll('.tl').forEach(c=>c.remove());document.body.classList.toggle('tulis',on);const b=$('#tlb0');if(b){b.setAttribute('aria-pressed',on);b.textContent=tulT()}tulisInit();if(at)goV(at)}
+  TON=on;auStop();sStop();cardClose();closeP(null);document.querySelectorAll('.tl').forEach(c=>c.remove());document.body.classList.toggle('tulis',on);const b=$('#tlb0');if(b){b.setAttribute('aria-pressed',on);b.textContent=tulT()}tulisInit();if(at)goV(at)}
 // Gerakan boleh merentas perkataan: setiap perkataan menyimpan bahagiannya sendiri
 const tHit=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.matches('canvas.tl')?TW.get(e):null};
 function tPt(o,x,y){const r=o.c.getBoundingClientRect();return[Math.round((x-r.left-o.X)/o.fs*100),Math.round((y-r.top-o.Y)/o.fs*100)]}
