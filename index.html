@@ -285,7 +285,8 @@ body .ws .w.now{background:color-mix(in srgb,var(--hl) 50%,transparent);box-shad
 .tw,#tlb,.tlr{display:none}
 body.tulis .tw{display:block;color:var(--ink);font-weight:600;font-size:14px}body.tulis .iknote:not(.tw){display:none}
 body.tulis .w{position:relative;max-width:none}body.tulis .w .a,body.tulis.fokus .w .a{font-size:clamp(48px,9vw,92px);padding-inline:.12em;opacity:.3;transition:none}
-body.tulis.noG .w .a{opacity:0}body.tulis .w .r{font-size:19px}body.tulis .w .m{font-size:16px}body.jariT canvas.tl{touch-action:auto}
+body.tulis.noG .w .a{opacity:0}body.tulis .w .r{font-size:19px}body.tulis .w .m{font-size:16px}#tlb .tlz{display:flex;align-items:center;gap:8px;padding:2px 6px 4px 14px;font-size:14px;font-weight:700}.tlz input{flex:1;height:44px;margin:0;accent-color:var(--acc);touch-action:none}.tlz button{flex:none;width:44px;height:44px;border:1px solid var(--edge);border-radius:50%;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1));font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation}#tlb #tlP{flex:none;width:72px;height:44px;stroke:var(--ink)}body.tulis main{padding-bottom:180px}
+body.jariT canvas.tl{touch-action:auto}
 canvas.tl{position:absolute;left:0;top:0;z-index:1;touch-action:none;cursor:crosshair;border-radius:14px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body.tulis .ws{-webkit-user-select:none;user-select:none}
 body.tulis .bar:not(#tlb){display:none}body.tulis #tlb{display:block;max-width:660px}#tlb .wrap{grid-template-columns:repeat(7,1fr);gap:2px}#tlb .nv{font-size:13px;white-space:nowrap}#tlb .nv:disabled{opacity:.4}
@@ -301,7 +302,7 @@ body.fokus .vf{background:none;border:0;padding:0 8px;margin-top:4px}body.fokus 
 <button id="bmGo" class="nv" type="button" aria-expanded="false"><span class="g">🔖</span>Penanda</button>
 <button id="opGo" class="nv" type="button" aria-expanded="false" aria-controls="opts"><span class="g">◐</span>Paparan</button>
 </div></nav>
-<div id="tlb" class="bar gl" role="toolbar" aria-label="Alat menulis"><div class="wrap">
+<div id="tlb" class="bar gl" role="toolbar" aria-label="Alat menulis"><div class="tlz"><label for="tlZ">Garisan</label><button type="button" data-z="-10" aria-label="Nipiskan garisan">−</button><input id="tlZ" type="range" min="20" max="200" step="5"><button type="button" data-z="10" aria-label="Tebalkan garisan">+</button><svg id="tlP" viewBox="0 0 72 44" aria-hidden="true"><path d="M22 22h28"/></svg></div><div class="wrap">
 <button class="nv" type="button" data-t="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3"/></svg>Ikut huruf</button>
 <button class="nv" type="button" data-t="f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c4-10 7-10 7-4s3 5 5 0 4-5 6-3"/></svg>Bebas</button>
 <button class="nv" type="button" data-t="e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20h11 M4 14l9-9 6 6-9 9H8z M9 10l5 5"/></svg>Padam</button>
@@ -692,7 +693,7 @@ for(const ev of ['touchmove','wheel'])addEventListener(ev,()=>{if(PL)PL.fol=fals
 {const o=$('#oQr');o.innerHTML=QR.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('');o.value=QA[0];o.onchange=()=>{auStop();QA=QR.find(q=>q[0]===+o.value);SS('qqari',QA[0])}}
 // Mod tulis: dakwat dilukis pada kanvas di atas setiap perkataan. "Ikut huruf" mendedahkan huruf berwarna, "Bebas" ialah tulisan tangan.
 // Titik disimpan dalam 1/100 em dari tepi kanan teks dan garis dasar, jadi kekal tepat pada semua saiz skrin. {t:'*'} = perkataan siap.
-let TK=LS('qtulis',{}),TT='k',TG=true,TU=[],TC=null;const TW=new WeakMap(),tcv=()=>document.createElement('canvas'),tF=tcv(),tS=[tcv(),tcv()].map(c=>c.getContext('2d',{willReadFrequently:true}));
+let TZ=Object.assign({k:100,f:100,e:100},LS('qtebal',{}));let TK=LS('qtulis',{}),TT='k',TG=true,TU=[],TC=null;const TW=new WeakMap(),tcv=()=>document.createElement('canvas'),tF=tcv(),tS=[tcv(),tcv()].map(c=>c.getContext('2d',{willReadFrequently:true}));
 const tKey=v=>cur+':'+(v.id?v.id.split('-')[1]:0),tGet=(k,i)=>(TK[k]&&TK[k][i])||[],tSave=()=>SS('qtulis',TK);
 function tSet(k,i,l){if(l.length)(TK[k]||(TK[k]={}))[i]=l;else if(TK[k]){delete TK[k][i];if(!Object.keys(TK[k]).length)delete TK[k]}}
 function tBuild(v){const k=tKey(v);[...v.querySelectorAll('.ws .w')].forEach((w,i)=>{const a=w.querySelector('.a');let c=w.querySelector('.tl');if(!c){c=tcv();c.className='tl';c.setAttribute('aria-hidden','true');w.append(c)}
@@ -703,9 +704,9 @@ function tBuild(v){const k=tKey(v);[...v.querySelectorAll('.ws .w')].forEach((w,
   const o={c,x,D,fs,k,i,v,wd,ht,tx:a.textContent,ff:x.font,X:seg.length?seg[seg.length-1][1]:wd/2,Y:A.top-W.top+(parseFloat(cs.lineHeight)-up-dn)/2+up,seg:seg.map((s,j)=>[j?(seg[j-1][1]+s[0])/2:0,j<seg.length-1?(s[1]+seg[j+1][0])/2:wd,s[2]])};
   TW.set(c,o);tDraw(o)});tProg(v)}
 function tText(o,x,bold){x.font=o.ff;x.direction='rtl';x.textAlign='right';x.lineJoin='round';x.fillText(o.tx,o.X,o.Y);if(bold){x.lineWidth=o.fs*.02;x.strokeText(o.tx,o.X,o.Y)}}
-function tLine(o,x,s,wide){const p=s.p,f=o.fs,X=j=>o.X+p[j]*f/100,Y=j=>o.Y+p[j+1]*f/100;x.lineCap=x.lineJoin='round';
-  if(s.t==='f'&&!wide){const N=j=>f*.045*(s.q?.45+1.3*s.q[j/2]/100:1);x.lineWidth=f*.03;for(let j=0;j<p.length;j+=2){const h=j?j-2:0,d=N(j),g=N(h);x.beginPath();x.moveTo(X(h)-g,Y(h)-g);x.lineTo(X(h)+g,Y(h)+g);x.lineTo(X(j)+d,Y(j)+d);x.lineTo(X(j)-d,Y(j)-d);x.closePath();x.fill();x.stroke()}return}
-  x.lineWidth=f*(s.t==='e'?.4:.42);x.beginPath();x.moveTo(X(0),Y(0));if(p.length<3)x.lineTo(X(0)+.01,Y(0));for(let j=2;j<p.length;j+=2)x.lineTo(X(j),Y(j));x.stroke()}
+function tLine(o,x,s,wide){const p=s.p,f=o.fs,X=j=>o.X+p[j]*f/100,Y=j=>o.Y+p[j+1]*f/100;x.lineCap=x.lineJoin='round';const z=(s.z||100)/100; // z: ketebalan pilihan, dalam peratus
+  if(s.t==='f'&&!wide){const N=j=>f*.045*z*(s.q?.45+1.3*s.q[j/2]/100:1);x.lineWidth=f*.03*Math.min(1,z);for(let j=0;j<p.length;j+=2){const h=j?j-2:0,d=N(j),g=N(h);x.beginPath();x.moveTo(X(h)-g,Y(h)-g);x.lineTo(X(h)+g,Y(h)+g);x.lineTo(X(j)+d,Y(j)+d);x.lineTo(X(j)-d,Y(j)-d);x.closePath();x.fill();x.stroke()}return}
+  x.lineWidth=f*(s.t==='e'?.4:.42)*(wide&&s.t==='f'?1:z);x.beginPath();x.moveTo(X(0),Y(0));if(p.length<3)x.lineTo(X(0)+.01,Y(0));for(let j=2;j<p.length;j+=2)x.lineTo(X(j),Y(j));x.stroke()}
 function tPass(o,x,l,types,wide){for(const s of l){if(s.t==='e')x.globalCompositeOperation='destination-out';else if(!types.includes(s.t))continue;if(s.t==='*')x.fillRect(0,0,o.wd,o.ht);else tLine(o,x,s,wide);x.globalCompositeOperation='source-over'}}
 function tDraw(o){const l=o.l||tGet(o.k,o.i),x=o.x,D=o.D;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,o.c.width,o.c.height);if(!l.length)return;x.setTransform(D,0,0,D,0,0);tPass(o,x,l,'*k');
   for(const s of o.seg){x.save();x.beginPath();const L=Math.round(s[0]*D)/D;x.rect(L,0,Math.ceil(s[1]*D)>=o.c.width?o.wd+2-L:Math.round(s[1]*D)/D-L,o.ht+2);x.clip();x.globalCompositeOperation='source-in';
@@ -718,13 +719,16 @@ function tProg(v){const r=v.querySelector('.tlr');if(!r)return;const os=[...v.qu
 const tRO=new ResizeObserver(es=>{if(TON&&!TC)for(const e of es)if(e.target.isConnected)tBuild(e.target)}),tIO=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&TON){v.style.contentVisibility='visible';tRO.observe(v)}else{tRO.unobserve(v);v.querySelectorAll('.tl').forEach(c=>c.remove());v.style.contentVisibility=''}}},{rootMargin:'300px 0px'});
 function tulisInit(){tIO.disconnect();tRO.disconnect();TU=[];TC=null;if(TON)document.fonts.ready.then(()=>{tIO.disconnect();if(TON)document.querySelectorAll('#mn section.v').forEach(v=>tIO.observe(v))});tUI()}
 function tRedo(){if(TON)document.querySelectorAll('.v:has(.tl)').forEach(tBuild)}
-function tUI(){document.querySelectorAll('#tlb [data-t]').forEach(b=>{const on=b.dataset.t===TT;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#tlU').disabled=!TU.length;$('#tlG').classList.toggle('on',TG);$('#tlG').setAttribute('aria-pressed',TG)}
+// Contoh garisan di hujung bar menunjukkan ketebalan sebenar pada saiz huruf semasa
+function tTebal(v){if(v!=null){TZ[TT]=Math.max(20,Math.min(200,v));SS('qtebal',TZ)}const q=TZ[TT],i=$('#tlZ');i.value=q;i.setAttribute('aria-valuetext',q+' peratus');const fs=Math.max(48,Math.min(92,innerWidth*.09));$('#tlP path').style.strokeWidth=Math.min(42,fs*(TT==='f'?.13:TT==='e'?.4:.42)*q/100)}
+$('#tlZ').oninput=e=>tTebal(+e.target.value);
+function tUI(){tTebal();document.querySelectorAll('#tlb [data-t]').forEach(b=>{const on=b.dataset.t===TT;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#tlU').disabled=!TU.length;$('#tlG').classList.toggle('on',TG);$('#tlG').setAttribute('aria-pressed',TG)}
 function tulis(on){let at=null;for(const el of document.querySelectorAll('#mn section.v[id]'))if(el.getBoundingClientRect().bottom>16){at=scrollY>200?el:null;break}
   TON=on;auStop();cardClose();closeP(null);document.querySelectorAll('.tl').forEach(c=>c.remove());document.body.classList.toggle('tulis',on);const b=$('#tlb0');if(b){b.setAttribute('aria-pressed',on);b.textContent=tulT()}tulisInit();if(at)goV(at)}
 // Gerakan boleh merentas perkataan: setiap perkataan menyimpan bahagiannya sendiri
 const tHit=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.matches('canvas.tl')?TW.get(e):null};
 function tPt(o,x,y){const r=o.c.getBoundingClientRect();return[Math.round((x-r.left-o.X)/o.fs*100),Math.round((y-r.top-o.Y)/o.fs*100)]}
-function tOpen(o,x,y){TC.s={t:TT,p:[]};if(TT==='f'&&TC.q)TC.s.q=[Math.round(TC.q*100)];TC.o=o;let q=TC.w.get(o);if(!q)TC.w.set(o,q=o.l=[...tGet(o.k,o.i)]);q.push(TC.s);TC.s.p.push(...tPt(o,x,y))}
+function tOpen(o,x,y){TC.s={t:TT,p:[]};if(TZ[TT]!==100)TC.s.z=TZ[TT];if(TT==='f'&&TC.q)TC.s.q=[Math.round(TC.q*100)];TC.o=o;let q=TC.w.get(o);if(!q)TC.w.set(o,q=o.l=[...tGet(o.k,o.i)]);q.push(TC.s);TC.s.p.push(...tPt(o,x,y))}
 function tAdd(x,y){const h=tHit(x,y);if(h&&h!==TC.o){tOpen(h,TC.x,TC.y)}const p=TC.s.p,[a,b]=tPt(TC.o,x,y),n=p.length;TC.x=x;TC.y=y;if(Math.hypot(a-p[n-2],b-p[n-1])<2)return;p.push(a,b);if(TC.s.q)TC.s.q.push(Math.round(TC.q*100));tAsk(TC.o)}
 const tQ=new Set;function tAsk(o){if(!tQ.size)requestAnimationFrame(()=>{const l=[...tQ];tQ.clear();l.forEach(tDraw)});tQ.add(o)}
 // Pencil menulis, jari menatal. Butang Jari menukar semula. touchType membezakan Pencil pada iPad
@@ -741,7 +745,7 @@ $('#mn').addEventListener('touchstart',e=>{if(TC||(e.target.matches('canvas.tl')
 addEventListener('touchmove',e=>{if(TC&&e.cancelable)e.preventDefault()},{passive:false});
 $('#mn').addEventListener('click',e=>{if(e.target.matches('canvas.tl')){e.stopImmediatePropagation();return}
   const b=e.target.closest('.tlr button');if(b){const v=b.closest('.v'),k=tKey(v);TU.push(Object.entries(TK[k]||{}).map(([i,l])=>[k,+i,l]));delete TK[k];tSave();tBuild(v);tUI()}},true);
-$('#tlb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t)TT=b.dataset.t;
+$('#tlb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z){tTebal(TZ[TT]+ +b.dataset.z);return}if(b.dataset.t)TT=b.dataset.t;
   else if(b.id==='tlU'){const op=TU.pop();if(op){op.forEach(([k,i,l])=>tSet(k,i,l));tSave();document.querySelectorAll('.v:has(.tl)').forEach(v=>{if(op.some(x=>x[0]===tKey(v)))tBuild(v)})}}
   else if(b.id==='tlG'){TG=!TG;document.body.classList.toggle('noG',!TG)}else if(b.id==='tlJ')tJari(!tJ);else if(b.id==='tlX'){tulis(false);return}tUI()};
 new MutationObserver(()=>requestAnimationFrame(tRedo)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',tRedo);$('#oC').addEventListener('change',tRedo);
